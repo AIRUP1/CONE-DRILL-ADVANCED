@@ -1,0 +1,1 @@
+ALTER TABLE `user_subscriptions` MODIFY COLUMN `plan` enum('free','pro','elite') NOT NULL DEFAULT 'free';
