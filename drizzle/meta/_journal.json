@@ -1,0 +1,146 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1774948525013,
+      "tag": "0000_spotty_nicolaos",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1774963868550,
+      "tag": "0001_bitter_ben_grimm",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1775141772988,
+      "tag": "0002_huge_white_tiger",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1776347676599,
+      "tag": "0003_little_trish_tilby",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1777975085156,
+      "tag": "0004_spooky_red_wolf",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1778497245814,
+      "tag": "0005_parallel_smiling_tiger",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "5",
+      "when": 1778889150129,
+      "tag": "0006_empty_warhawk",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "5",
+      "when": 1779139011363,
+      "tag": "0007_yellow_darkstar",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "5",
+      "when": 1779139866075,
+      "tag": "0008_organic_invisible_woman",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "5",
+      "when": 1779143083792,
+      "tag": "0009_easy_trish_tilby",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "5",
+      "when": 1779643214882,
+      "tag": "0010_natural_katie_power",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "5",
+      "when": 1779648943119,
+      "tag": "0011_overconfident_vin_gonzales",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "5",
+      "when": 1779716672587,
+      "tag": "0012_fair_karma",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "5",
+      "when": 1779813056919,
+      "tag": "0013_warm_jubilee",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "5",
+      "when": 1779813227215,
+      "tag": "0014_round_dexter_bennett",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "5",
+      "when": 1780279887497,
+      "tag": "0015_whole_expediter",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "5",
+      "when": 1780365614085,
+      "tag": "0016_omniscient_anita_blake",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "5",
+      "when": 1780487059281,
+      "tag": "0017_gorgeous_hellcat",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "5",
+      "when": 1789778971339,
+      "tag": "0018_progression_assessments",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "5",
+      "when": 1789786221103,
+      "tag": "0019_assessment_intelligence",
+      "breakpoints": true
+    }
+  ]
+}

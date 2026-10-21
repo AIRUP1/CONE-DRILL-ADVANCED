@@ -1,0 +1,22 @@
+CREATE TABLE `documents` (
+	`id` int AUTO_INCREMENT NOT NULL,
+	`uploaderOpenId` varchar(64),
+	`title` varchar(255) NOT NULL,
+	`description` text,
+	`s3Key` varchar(512) NOT NULL,
+	`fileUrl` text NOT NULL,
+	`originalFilename` varchar(255) NOT NULL,
+	`mimeType` varchar(128) NOT NULL,
+	`fileSizeBytes` bigint,
+	`category` enum('playbook','drill_sheet','training_plan','scouting_report','technique_guide','image','other') NOT NULL DEFAULT 'other',
+	`sport` varchar(64),
+	`drillName` varchar(128),
+	`positionGroup` varchar(64),
+	`sourceName` varchar(128),
+	`organization` varchar(128),
+	`tags` text,
+	`isPublic` int NOT NULL DEFAULT 1,
+	`createdAt` timestamp NOT NULL DEFAULT (now()),
+	`updatedAt` timestamp NOT NULL DEFAULT (now()) ON UPDATE CURRENT_TIMESTAMP,
+	CONSTRAINT `documents_id` PRIMARY KEY(`id`)
+);

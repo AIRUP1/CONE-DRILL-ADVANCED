@@ -1,0 +1,421 @@
+/* ============================================================
+   CONE DRILL BUILDER — "Sports Command Center" Design System
+   Design Movement: Dark Tactical Sports Analytics Dashboard
+   Core: Deep charcoal + electric lime accents + neon orange cones
+   Typography: Barlow Condensed (headings) + Inter (body/data)
+   ============================================================ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Custom design tokens */
+  --color-lime: var(--lime);
+  --color-lime-dim: var(--lime-dim);
+  --color-cone-orange: var(--cone-orange);
+  --color-field: var(--field);
+  --color-panel: var(--panel);
+  --color-panel-border: var(--panel-border);
+}
+
+:root {
+  --radius: 0.4rem;
+
+  /* Sports Command Center palette */
+  --lime: oklch(0.88 0.25 130);         /* Electric lime #AAFF00 */
+  --lime-dim: oklch(0.75 0.2 130);      /* Dimmer lime for secondary */
+  --cone-orange: oklch(0.72 0.19 45);   /* Neon orange for cones */
+  --field: oklch(0.12 0.01 150);        /* Deep field green-black */
+  --panel: oklch(0.14 0.005 265);       /* Dark charcoal panel */
+  --panel-border: oklch(0.22 0.01 265); /* Subtle border */
+
+  /* Semantic tokens */
+  --background: oklch(0.10 0.008 265);
+  --foreground: oklch(0.95 0.005 265);
+  --card: oklch(0.14 0.008 265);
+  --card-foreground: oklch(0.92 0.005 265);
+  --popover: oklch(0.16 0.008 265);
+  --popover-foreground: oklch(0.92 0.005 265);
+  --primary: oklch(0.88 0.25 130);
+  --primary-foreground: oklch(0.08 0.01 130);
+  --secondary: oklch(0.18 0.008 265);
+  --secondary-foreground: oklch(0.85 0.005 265);
+  --muted: oklch(0.18 0.008 265);
+  --muted-foreground: oklch(0.55 0.01 265);
+  --accent: oklch(0.72 0.19 45);
+  --accent-foreground: oklch(0.08 0.01 45);
+  --destructive: oklch(0.65 0.22 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.22 0.01 265);
+  --input: oklch(0.20 0.01 265);
+  --ring: oklch(0.88 0.25 130);
+
+  --chart-1: oklch(0.88 0.25 130);
+  --chart-2: oklch(0.72 0.19 45);
+  --chart-3: oklch(0.65 0.22 220);
+  --chart-4: oklch(0.70 0.20 300);
+  --chart-5: oklch(0.68 0.18 180);
+
+  --sidebar: oklch(0.12 0.008 265);
+  --sidebar-foreground: oklch(0.92 0.005 265);
+  --sidebar-primary: oklch(0.88 0.25 130);
+  --sidebar-primary-foreground: oklch(0.08 0.01 130);
+  --sidebar-accent: oklch(0.18 0.008 265);
+  --sidebar-accent-foreground: oklch(0.92 0.005 265);
+  --sidebar-border: oklch(0.22 0.01 265);
+  --sidebar-ring: oklch(0.88 0.25 130);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1440px;
+    }
+  }
+
+  /* Lime glow effect */
+  .lime-glow {
+    box-shadow: 0 0 12px oklch(0.88 0.25 130 / 0.4), 0 0 24px oklch(0.88 0.25 130 / 0.15);
+  }
+
+  /* Cone orange glow */
+  .cone-glow {
+    box-shadow: 0 0 10px oklch(0.72 0.19 45 / 0.6), 0 0 20px oklch(0.72 0.19 45 / 0.25);
+  }
+
+  /* Panel glass effect */
+  .panel-glass {
+    background: oklch(0.14 0.008 265 / 0.95);
+    backdrop-filter: blur(8px);
+    border: 1px solid oklch(0.22 0.01 265);
+  }
+
+  /* Field canvas grid */
+  .field-grid {
+    background-image:
+      linear-gradient(oklch(0.88 0.25 130 / 0.06) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.88 0.25 130 / 0.06) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  /* Neon text */
+  .neon-text {
+    color: oklch(0.88 0.25 130);
+    text-shadow: 0 0 8px oklch(0.88 0.25 130 / 0.6);
+  }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+    height: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(0.12 0.008 265);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(0.28 0.01 265);
+    border-radius: 2px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(0.88 0.25 130 / 0.5);
+  }
+
+  /* Drill card hover */
+  .drill-card {
+    transition: all 0.2s ease;
+    border: 1px solid oklch(0.22 0.01 265);
+  }
+  .drill-card:hover {
+    border-color: oklch(0.88 0.25 130 / 0.5);
+    background: oklch(0.18 0.008 265);
+    transform: translateX(2px);
+  }
+  .drill-card.active {
+    border-color: oklch(0.88 0.25 130);
+    background: oklch(0.88 0.25 130 / 0.08);
+  }
+
+  /* Athlete dot animation */
+  @keyframes athlete-pulse {
+    0%, 100% { box-shadow: 0 0 6px oklch(0.88 0.25 130 / 0.8), 0 0 12px oklch(0.88 0.25 130 / 0.4); }
+    50% { box-shadow: 0 0 12px oklch(0.88 0.25 130 / 1), 0 0 24px oklch(0.88 0.25 130 / 0.6); }
+  }
+
+  .athlete-dot {
+    animation: athlete-pulse 1.5s ease-in-out infinite;
+  }
+
+  /* Cone pulse animation */
+  @keyframes cone-pulse {
+    0%, 100% { box-shadow: 0 0 8px oklch(0.72 0.19 45 / 0.7); }
+    50% { box-shadow: 0 0 16px oklch(0.72 0.19 45 / 1), 0 0 28px oklch(0.72 0.19 45 / 0.4); }
+  }
+
+  .cone-pulse {
+    animation: cone-pulse 2s ease-in-out infinite;
+  }
+
+  /* Path trail animation */
+  @keyframes dash-flow {
+    to { stroke-dashoffset: -20; }
+  }
+
+  .path-trail {
+    animation: dash-flow 0.8s linear infinite;
+  }
+
+  /* Sport tag */
+  .sport-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 2px;
+  }
+
+  /* ============================================================
+     Mobile & Orientation Responsive Styles
+     ============================================================ */
+
+  /* Safe area insets for notched phones (iPhone X+) */
+  .mobile-safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  .mobile-safe-top {
+    padding-top: env(safe-area-inset-top, 0px);
+  }
+
+  /* Touch-friendly tap targets */
+  @media (pointer: coarse) {
+    .touch-target {
+      min-height: 44px;
+      min-width: 44px;
+    }
+  }
+
+  /* Prevent text selection during touch drag */
+  .no-select {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+
+  /* Landscape phone: maximize field canvas */
+  @media (max-height: 500px) and (orientation: landscape) {
+    .simulator-header-mobile {
+      height: 2.25rem;
+    }
+    .mobile-controls-bar {
+      padding-top: 0.125rem;
+      padding-bottom: 0.125rem;
+    }
+  }
+
+  /* Portrait mobile: bottom padding for controls bar */
+  @media (max-width: 767px) and (orientation: portrait) {
+    .simulator-canvas-area {
+      padding-bottom: 7rem;
+    }
+  }
+}
+
+/* Global mobile overrides */
+body {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ============================================================
+   Mobile/Desktop Integration — Responsive Improvements
+   ============================================================ */
+
+/* Smooth momentum scrolling on iOS for all scroll containers */
+.overflow-y-auto,
+.overflow-x-auto,
+.overflow-auto {
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* ── Mobile-specific improvements ── */
+@media (max-width: 767px) {
+  /* Prevent zoom on input focus (iOS Safari) */
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="search"],
+  input[type="number"],
+  textarea,
+  select {
+    font-size: max(16px, 1em) !important;
+  }
+
+  /* Better tap targets for all interactive elements */
+  button, [role="button"], a {
+    touch-action: manipulation;
+  }
+
+  /* Floating panels: constrain to viewport on mobile */
+  [class*="absolute"][style*="width: min("] {
+    max-width: calc(100vw - 16px);
+  }
+
+  /* Course player modal: full-screen on mobile */
+  .max-w-4xl.rounded-2xl {
+    max-height: 100dvh !important;
+    border-radius: 0.75rem !important;
+  }
+
+  /* Improve scrollbar visibility on mobile */
+  ::-webkit-scrollbar {
+    width: 2px;
+    height: 2px;
+  }
+}
+
+/* ── Landscape phone: compact layout ── */
+@media (max-height: 500px) and (orientation: landscape) {
+  /* Reduce vertical padding in all page headers */
+  .page-header-compact {
+    padding-top: 0.5rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+}
+
+/* ── Desktop: ensure content doesn't overflow ── */
+@media (min-width: 768px) {
+  /* Ensure all floating panels have max-width relative to viewport */
+  [class*="absolute"] > [style*="width:"] {
+    max-width: calc(100vw - 32px);
+  }
+}
+
+/* ── Touch device improvements ── */
+@media (pointer: coarse) {
+  /* Larger range slider handle */
+  input[type="range"] {
+    height: 28px;
+    cursor: pointer;
+  }
+
+  /* Prevent double-tap zoom on buttons */
+  button {
+    touch-action: manipulation;
+  }
+}
+
+/* ── Responsive video containers ── */
+.video-responsive {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 */
+  height: 0;
+  overflow: hidden;
+}
+.video-responsive iframe,
+.video-responsive video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── PWA / standalone mode ── */
+@media (display-mode: standalone) {
+  body {
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}

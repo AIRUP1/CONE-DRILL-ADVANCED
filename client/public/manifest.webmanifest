@@ -1,0 +1,20 @@
+{
+  "name": "Cone Drill Builder",
+  "short_name": "Cone Drills",
+  "description": "A touch-first change-of-direction drill simulator for athletes and coaches.",
+  "id": "/simulator",
+  "start_url": "/simulator",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0A0D12",
+  "theme_color": "#0A0D12",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "/manus-storage/cone-drill-app-icon_d41eedb1.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
