@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "mysql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "5",
+      "when": 1782684374431,
+      "tag": "0000_flaky_stephen_strange",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "5",
+      "when": 1782906234021,
+      "tag": "0001_nosy_whistler",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "5",
+      "when": 1782934556513,
+      "tag": "0002_secret_virginia_dare",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "5",
+      "when": 1782994350948,
+      "tag": "0003_pretty_captain_universe",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "5",
+      "when": 1782995114095,
+      "tag": "0004_perfect_nightshade",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "5",
+      "when": 1786904626076,
+      "tag": "0005_blushing_speed",
+      "breakpoints": true
+    }
+  ]
+}
