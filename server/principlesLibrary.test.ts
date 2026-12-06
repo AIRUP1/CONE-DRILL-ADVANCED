@@ -36,6 +36,13 @@ describe("principlesLibrary", () => {
     const prof = ex.find((p) => p.id === "exrx-speed-profile")!;
     for (const n of ["45 %", "84 %", "93 %", "97 %"]) expect(prof.idea).toContain(n);
   });
+  it("NSCA 3rd-ed principles carry sourced numbers", () => {
+    const g = (id: string) => PRINCIPLES.find((x) => x.id === id)!;
+    expect(g("nsca3-braking-progression").prescription).toContain("3 steps");
+    expect(g("nsca3-plyo-design").idea).toContain("48–72 h");
+    expect(g("nsca3-periodization-table").idea).toContain("≥93 %");
+    expect(PRINCIPLES.filter((p) => p.source.doc === "NSCA3").length).toBeGreaterThanOrEqual(12);
+  });
   it("prompt block labels principles as non-evidence", () => {
     const t = formatPrinciplesForPrompt("combine", "Vertical Jump");
     expect(t).toContain("NOT evidence");

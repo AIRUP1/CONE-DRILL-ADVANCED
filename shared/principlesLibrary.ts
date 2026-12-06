@@ -11,6 +11,10 @@
  *           muscle/neuromuscular anatomy, bioenergetics). The speed/agility/
  *           plyometric chapters (e.g. ch.17-19) were NOT in that file, so no
  *           principle here claims to come from them.
+ *   NSCA3 = NSCA Essentials of S&C, 3rd ed. (2008) instructor slide deck the user supplied
+ *           (ch.16 plyometrics, ch.17 speed/agility/speed-endurance, ch.19 periodization,
+ *           plus ch.1-3, 14-22 present). Older edition than the PDF; slide text only, so
+ *           figures/tables (e.g. Table 17.1 sprint errors) were not available. Paraphrased.
  *   BMG   = "Workout Beast Guide" workbook supplied by the user (sheets:
  *           Goals & Phases, Speed, BMG S&C Phase system, Sample Resistance
  *           Program Sheet). It is a coach's template, not peer-reviewed.
@@ -32,7 +36,7 @@
 import { COMBINE_DRILLS } from "./referenceLibrary";
 
 export type PrincipleSource = {
-  doc: "NSCA" | "BMG" | "EXRX";
+  doc: "NSCA" | "NSCA3" | "BMG" | "EXRX";
   /** chapter / table / sheet reference (kept at section level; verify against your copy) */
   ref: string;
 };
@@ -260,6 +264,195 @@ export const PRINCIPLES: Principle[] = [
     apply: "Stop a speed/power set when quality drops; schedule hard sessions with ≥48 h before the next maximal one for the same pattern.",
   },
 
+  // ── NSCA 3rd-ed slide deck: ch.16 plyometrics, ch.17 speed/agility, ch.19 periodization ──
+  {
+    id: "nsca3-rfd-impulse",
+    title: "Rate of force development: most sport force is applied in 0.1–0.2 s",
+    idea:
+      "Functional movements apply force very briefly (often 0.1–0.2 s) while absolute maximum force can take 0.6–0.8 s to develop, so the useful quality is how fast force rises (RFD). Training aims to move the force–time curve up and to the left, producing more impulse in the short time available.",
+    source: { doc: "NSCA3", ref: "ch.17 – Movement Mechanics: force vs time (Fig. 17.1), impulse" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "sprint_race", "vertical", "broad", "shuttle", "three_cone", "illinois"],
+    lookFor:
+      "Ground-contact and take-off times on film; short contacts leave no time for maximal force, so RFD, not max strength alone, decides output.",
+    apply:
+      "Pair heavy strength with explosive/ballistic work and cue 'fast' on every rep; track contact times (sprint) and countermovement time (jumps).",
+  },
+  {
+    id: "nsca3-power-peak",
+    title: "Peak power sits at roughly 30–50 % of max force and velocity",
+    idea:
+      "Depending on the movement, maximum power is usually produced at about 30–50 % of maximum force and velocity, and the largest forces occur in explosive eccentric (lengthening) actions.",
+    source: { doc: "NSCA3", ref: "ch.17 – Velocity vs force / power (Fig. 17.2)" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "sprint_race", "vertical", "broad", "shuttle", "three_cone", "illinois"],
+    lookFor:
+      "n/a (programming principle).",
+    apply:
+      "Use a spread of loads — light-fast, moderate-power and heavy — rather than one load; include explosive eccentric/landing work, which carries the highest forces.",
+  },
+  {
+    id: "nsca3-ssc-phases",
+    title: "Stretch-shortening cycle: eccentric → amortization → concentric",
+    idea:
+      "The SSC has three phases: an eccentric (stretch) phase from touchdown, a very short amortization transition that should be quick and without extra movement, and a concentric push-off. A fast rate of stretch is vital; delay in the amortization phase loses the stored elastic energy and the stretch-reflex boost. The chapter uses the long jump as the example, so the broad jump follows the same logic.",
+    source: { doc: "NSCA3", ref: "ch.16 – Stretch-Shortening Cycle; Table 16.1" },
+    basis: "source",
+    movements: ["vertical", "broad", "sprint_max_velocity", "shuttle", "three_cone", "illinois"],
+    lookFor:
+      "Time from touchdown/lowest point to push-off: a visible pause at the bottom of a countermovement or a long ground contact on a plant means a slow amortization phase.",
+    apply:
+      "Train quick, reactive contacts (low-box and hurdle jumps, bounds, pogo-type hops) and cue 'quick off the ground'. Strength training that uses SSC actions should get high priority for speed/agility athletes.",
+  },
+  {
+    id: "nsca3-stride-profile",
+    title: "Speed = stride frequency × stride length (and when each peaks)",
+    idea:
+      "Elite sprinters reach about 5 strides per second and keep increasing stride length up to roughly 45 m from a static start; novices max stride length at about 25 m and stride frequency at 10–15 m. Elite athletes accelerate much faster and reach top speeds near 12 m/s after about 5–6 s (45–55 m), novices at 20–30 m. Stride frequency varies between people and appears more trainable than stride length.",
+    source: { doc: "NSCA3", ref: "ch.17 – Running Speed; Fig. 17.3–17.4 (Dillman 1975; Schmolinsky 2000)" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "sprint_race"],
+    lookFor:
+      "Step frequency and step length through the run (the app reports step frequency when frame rate allows); a 40-yd run ends well before the point where an elite sprinter stops lengthening stride.",
+    apply:
+      "Work frequency with short-contact, fast-leg drills and overspeed; work length with force (sleds, strength). Do not expect a 40-yd athlete to look like the 100 m elite numbers.",
+  },
+  {
+    id: "nsca3-sprint-technique-goals",
+    title: "Sprint technique: land under the hips, short contacts, push horizontally",
+    idea:
+      "Training goals for sprinting: minimize braking by planting the foot beneath the centre of gravity with a high backward foot velocity at touchdown; keep ground support times brief for rapid stride rate; push off explosively horizontally with minimal vertical impulse. Eccentric knee-flexor (hamstring) strength is the main limiter of how fast the leg swings forward, and late-support effort is neither essential nor high-risk.",
+    source: { doc: "NSCA3", ref: "ch.17 – Running Speed: Training Goals; Sprinting Technique (Fig. 17.5–17.6)" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "sprint_race"],
+    lookFor:
+      "Foot position at touchdown relative to the hips (overstride = braking), ground-contact time, vertical oscillation of the hips, hamstring-led recovery.",
+    apply:
+      "Eccentric/functional hamstring work (Nordic, hip-extension patterns), fast-contact drills, and cues for 'under the hips, off the ground'.",
+  },
+  {
+    id: "nsca3-flight-support",
+    title: "Running is a ballistic cycle of flight and single-leg support",
+    idea:
+      "Each stride has a flight phase (recovery plus ground preparation) and a single-leg support phase (eccentric braking, then concentric propulsion). In support, the ankle moment is high, so the plantarflexors matter; during recovery, eccentric knee-flexor activity controls the swinging leg and prepares touchdown.",
+    source: { doc: "NSCA3", ref: "ch.17 – Sprinting Performance and Stride Analysis" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "sprint_race", "running"],
+    lookFor:
+      "Flight time vs support time per step; whether recovery looks controlled (smooth) or whipped.",
+    apply:
+      "Include calf/ankle stiffness work (pogos, hops) and eccentric hamstring strength; label film phases flight/support to compare steps.",
+  },
+  {
+    id: "nsca3-agility-classify",
+    title: "Agility: break the task down before you train it",
+    idea:
+      "Agility is an expression of coordinative abilities (reactiveness, adaptation, balance, rhythm, orientation, differentiation, combination). The chapter suggests analysing each task by its change in velocity (entry speed/direction → exit speed/direction) and locomotion mode, and classifying it as general vs special, closed vs open, and continuous vs discrete vs serial. Reaction time itself is described as relatively untrainable and a poor predictor of explosive performance.",
+    source: { doc: "NSCA3", ref: "ch.17 – Agility: skill classification, change in velocity, locomotion mode" },
+    basis: "source",
+    movements: ["shuttle", "three_cone", "illinois", "catching"],
+    lookFor:
+      "The 5-10-5 and 3-cone are closed, pre-planned, serial tasks: measure entry speed, exit speed and number of steps rather than judging 'agility' in general.",
+    apply:
+      "Train the specific entry/exit speeds and locomotion transitions of each drill first; add open/reactive drills only for game transfer. Sources differ: ExRx stresses reactive cues, NSCA says raw reaction time is hard to improve — so train decision-making and response quality, not just reflexes.",
+  },
+  {
+    id: "nsca3-braking-progression",
+    title: "Progress deceleration in 'gears' (3 → 5 → 7 steps)",
+    idea:
+      "A simple way to develop and test braking strength and reactive ability: run to half speed and stop within three steps, then to three-quarter speed and stop within five steps, then to full speed and stop within seven steps. Cuts and redirection also use SSC actions, so plyometric principles apply.",
+    source: { doc: "NSCA3", ref: "ch.17 – Technical Considerations: Braking Mechanics" },
+    basis: "source",
+    movements: ["shuttle", "three_cone", "illinois"],
+    lookFor:
+      "Number of steps to stop, trunk and hip control, foot placement, and whether the knee collapses inward as speed rises.",
+    apply:
+      "Use the 3-5-7 step progression as a drill ladder before adding speed to cuts; move up a gear only when the stop is balanced and quiet.",
+    prescription: "NSCA3 ch.17: ½ speed → stop in 3 steps; ¾ speed → 5 steps; full speed → 7 steps.",
+  },
+  {
+    id: "nsca3-speed-methods",
+    title: "Primary, secondary and tertiary methods for speed and agility",
+    idea:
+      "Primary: practise sound technique in the specific task (start at sub-maximal learning speeds, progress to or beyond competition speed). Secondary: sprint resistance (hills, stairs, sled, harness, parachute, weighted vest — resist without wrecking mechanics; builds explosive strength and stride length) and sprint assistance (downhill 3–7°, towing; builds stride rate). Tertiary: mobility, strength (prioritise exercises by correspondence to the task; SSC actions high priority) and speed-endurance.",
+    source: { doc: "NSCA3", ref: "ch.17 – Methods of Developing Speed and Agility" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "sprint_race", "shuttle", "three_cone", "illinois"],
+    lookFor:
+      "Which component of the run is weakest on film: technique, force (drive), or stride rate.",
+    apply:
+      "Match the method to the weakness: sleds/hills for drive and length, downhill/towing for stride rate, technique drills for form, mobility work if ROM limits foot placement.",
+  },
+  {
+    id: "nsca3-speed-session",
+    title: "Session design: speed first, short bouts, 2–3 min rests",
+    idea:
+      "Do speed and agility tasks early in a session, built from brief work bouts or clusters with frequent rest — about 2–3 minutes between reps for quality. Repetition methods suit speed/agility work; competitive-trial and interval methods suit speed-endurance. Rest guidance differs across sources (this deck 2–3 min, NSCA 4th ed. work:rest 1:12–1:20, ExRx >6 min for pure speed), so choose by rep quality.",
+    source: { doc: "NSCA3", ref: "ch.17 – Program Design: Short-Term Planning" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "sprint_race", "shuttle", "three_cone", "illinois"],
+    lookFor:
+      "Rep-to-rep consistency; stop the set when times or jump heights drop.",
+    apply:
+      "Place speed/agility work right after the warm-up; use the longest rest in the range for maximal-speed reps and the shorter end for technique or submaximal reps.",
+    prescription: "NSCA3: rest ~2–3 min between reps for quality; speed-endurance via interval methods.",
+  },
+  {
+    id: "nsca3-plyo-design",
+    title: "Plyometric design: 48–72 h apart, intensity up ⇒ volume down",
+    idea:
+      "Allow 48–72 h between plyometric sessions (about 2–4 per week); as drill intensity increases, volume (foot contacts) should decrease. For depth jumps use 5–10 s between reps and 2–3 min between sets (work:rest 1:5 to 1:10); drills are power training, not cardio. Programs typically run 6–10 weeks, though vertical jump can improve in as little as 4 weeks. Heavy lifting and plyometrics for the same body area on the same day are generally not recommended; do plyometrics before aerobic work; follow progressive overload.",
+    source: { doc: "NSCA3", ref: "ch.16 – Plyometric Program Design: frequency, recovery, volume, length, progression" },
+    basis: "source",
+    movements: ["vertical", "broad", "sprint_max_velocity", "shuttle", "three_cone", "illinois"],
+    lookFor:
+      "n/a (programming principle); film the jump or contact quality, not just counts.",
+    apply:
+      "Schedule 2–3 plyo days with 48–72 h gaps, keep contacts quality-first, and add box/depth drills only after landing mechanics are solid.",
+    prescription: "NSCA3: depth-jump rest 5–10 s between reps, 2–3 min between sets (1:5–1:10); 6–10-week blocks.",
+  },
+  {
+    id: "nsca3-plyo-prereqs",
+    title: "Before plyometrics: strength, balance and landing checks",
+    idea:
+      "Suggested prerequisites for lower-body plyometrics: a 1RM squat of at least about 1.5× body weight, five squats at 60 % body weight in ≤5 s, and a 30 s single-leg stand (advanced programs: a 30 s single-leg half squat). Athletes over ~220 lb (100 kg) face higher injury risk and should keep depth jumps to ≤18 in; typical depth-jump heights are 16–42 in (30–32 in the norm). Prepubescent athletes should not do depth jumps. Good landing keeps the shoulders in line with the knees over the base of support.",
+    source: { doc: "NSCA3", ref: "ch.16 – Safety Considerations (pretraining evaluation, depth jumping)" },
+    basis: "source",
+    movements: ["vertical", "broad", "shuttle", "three_cone", "illinois"],
+    lookFor:
+      "Landing posture on film: trunk over knees over feet, no knee collapse, quiet absorption.",
+    apply:
+      "Screen strength, speed and balance before progressing; treat these as screening guidelines, not a diagnosis, and defer to a qualified coach/clinician for athletes with pain or injury history.",
+    prescription: "NSCA3: squat 1RM ≥1.5× BW; 5 squats at 60 % BW in ≤5 s; 30 s single-leg stand; depth jump ≤18 in if >220 lb.",
+  },
+  {
+    id: "nsca3-periodization-table",
+    title: "Periodization: loads by phase, from volume to intensity",
+    idea:
+      "Training shifts over weeks from high-volume/low-intensity general work to low-volume/high-intensity sport-specific work. Preparatory period phases — hypertrophy/endurance (50–75 % 1RM, 3–6 × 10–20), basic strength (80–90 %, 3–5 × 4–8), strength/power (75–95 %, 3–5 × 2–5). Competition: peaking ≥93 % 1RM at 1–3 × 1–3, or maintenance ~80–85 % at 2–3 × ~6–8. Then active rest.",
+    source: { doc: "NSCA3", ref: "ch.19 – Periodization Periods (Table 19.1)" },
+    basis: "source",
+    movements: ["forty", "sprint_accel", "vertical", "broad", "shuttle", "three_cone", "illinois"],
+    lookFor:
+      "n/a (programming principle).",
+    apply:
+      "Time a Combine-style test at the end of a strength/power → peaking sequence, not mid-volume; use in-season (maintenance) loads to keep strength between tests.",
+    prescription: "NSCA3 Table: hypertrophy/endurance 50–75 % · basic strength 80–90 % · strength/power 75–95 % · peak ≥93 % (1–3×1–3) · maintenance ~80–85 %.",
+  },
+  {
+    id: "nsca3-football-macrocycle",
+    title: "Football preseason: alternating accumulation and restitution blocks",
+    idea:
+      "The deck's sample 14-week preseason macrocycle for American football uses four 3–4-week blocks: accumulation (3 wk), restitution (4 wk), accumulation (3 wk), restitution (4 wk), with the second accumulation block able to simulate game conditions. In-season, resistance work is limited (about 30 min, 1–3×/week) and alternated with plyometrics, with most time on skill and strategy.",
+    source: { doc: "NSCA3", ref: "ch.17 – Training Plan; ch.19 – In-Season mesocycle example" },
+    basis: "source",
+    movements: ["forty", "shuttle", "three_cone", "vertical", "broad"],
+    lookFor:
+      "n/a (programming principle).",
+    apply:
+      "Use the block pattern as a scaffold for an athlete's Combine prep; individualise length and load with a coach.",
+  },
+
   // ── ExRx.net (pages read 2026-12-06; paraphrased) ──────────────────────────
   {
     id: "exrx-speed-components",
@@ -459,6 +652,8 @@ export const SOURCE_NOTES = {
     "Essentials of Strength Training and Conditioning, 4th ed. — the supplied file contains only the table of contents and chapters 1–3 (biomechanics, neuromuscular anatomy, bioenergetics). Speed, agility and plyometric chapters were not provided.",
   EXRX:
     "ExRx.net (educational site; cites secondary sources such as Bompa & Carrera, Craig, Merlau, Dintiman & Ward). Pages read 2026-12-06; site content can change.",
+  NSCA3:
+    "NSCA Essentials of Strength Training and Conditioning, 3rd ed. (2008) instructor slide deck. Older edition than the 4th-ed. PDF; slide text only, so figures and tables (e.g. Table 17.1 sprint errors) were not available. Edition-specific numbers may differ from the 4th ed.",
   BMG:
     "Workout Beast Guide workbook (user-supplied coaching templates). Not peer-reviewed; numbers are starting templates, not individual prescriptions.",
 } as const;

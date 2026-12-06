@@ -8,7 +8,7 @@ function PrincipleCard({ p }: { p: Principle }) {
       <div className="flex flex-wrap items-center gap-2">
         <h3 className="font-semibold text-foreground text-sm">{p.title}</h3>
         <Badge variant="outline" className="text-[10px]">
-          {p.source.doc === "NSCA" ? "NSCA 4th ed." : p.source.doc === "EXRX" ? "ExRx.net" : "Workout Beast Guide"}
+          {p.source.doc === "NSCA" ? "NSCA 4th ed." : p.source.doc === "EXRX" ? "ExRx.net" : p.source.doc === "NSCA3" ? "NSCA 3rd ed. slides" : "Workout Beast Guide"}
         </Badge>
         {p.basis === "application" && (
           <Badge variant="outline" className="text-[10px] border-amber-500/40 text-amber-400">applied mapping</Badge>
