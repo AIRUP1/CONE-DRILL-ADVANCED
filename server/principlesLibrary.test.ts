@@ -43,6 +43,11 @@ describe("principlesLibrary", () => {
     expect(g("nsca3-periodization-table").idea).toContain("≥93 %");
     expect(PRINCIPLES.filter((p) => p.source.doc === "NSCA3").length).toBeGreaterThanOrEqual(12);
   });
+  it("Table 17.1 sprint-error principle is present", () => {
+    const e = PRINCIPLES.find((x) => x.id === "nsca3-sprint-errors")!;
+    expect(e.movements).toContain("forty");
+    expect(e.idea).toContain("premature upright posture");
+  });
   it("prompt block labels principles as non-evidence", () => {
     const t = formatPrinciplesForPrompt("combine", "Vertical Jump");
     expect(t).toContain("NOT evidence");

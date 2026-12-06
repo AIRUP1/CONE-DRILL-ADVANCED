@@ -13,8 +13,9 @@
  *           principle here claims to come from them.
  *   NSCA3 = NSCA Essentials of S&C, 3rd ed. (2008) instructor slide deck the user supplied
  *           (ch.16 plyometrics, ch.17 speed/agility/speed-endurance, ch.19 periodization,
- *           plus ch.1-3, 14-22 present). Older edition than the PDF; slide text only, so
- *           figures/tables (e.g. Table 17.1 sprint errors) were not available. Paraphrased.
+ *           plus ch.1-3, 14-22 present). Older edition than the PDF; slide text plus
+ *           Table 17.1 (sprint errors) read from the slide image; other figures not read.
+ *           Paraphrased.
  *   BMG   = "Workout Beast Guide" workbook supplied by the user (sheets:
  *           Goals & Phases, Speed, BMG S&C Phase system, Sample Resistance
  *           Program Sheet). It is a coach's template, not peer-reviewed.
@@ -453,6 +454,20 @@ export const PRINCIPLES: Principle[] = [
       "Use the block pattern as a scaffold for an athlete's Combine prep; individualise length and load with a coach.",
   },
 
+  {
+    id: "nsca3-sprint-errors",
+    title: "Common sprint errors → likely cause → correction (Table 17.1)",
+    idea:
+      "Start/acceleration errors: hands too wide in a four-point stance (misunderstanding → shoulder-width); front-knee angle short of ~90° (hips too high or low → adjust hip height); too much weight on the arms (raise hips up more than forward, spread weight evenly); neck hyperextension/dorsal tension (keep normal head alignment, eyes on the ground); a 'jumped' first stride (push-off angle too steep → more forward lean, faster rear-leg action); premature upright posture (too little push-off force or lifted head → more push-off force, keep forward trunk lean and eyes down). Max-velocity errors: the athlete 'sits' with insufficient leg extension at push-off (weak power transmission → ankle work, hopping/bounding, special strengthening); feet turned out (run in a lane, jog with feet slightly inward); vertical 'bouncing' (force directed too upward → longer push-off, raise stride rate); lead-leg swing too wide with flat-foot plant (trunk/thigh weakness or fatigue → thigh snatch drills, high-knee work under difficult conditions, strengthening); poor arm action — cross-body swing, over-long backswing, hunched shoulders (limited shoulder flexibility → practise proper arm action at easy pace); head/neck hyperextended (fatigue → erect head, eyes ahead).",
+    source: { doc: "NSCA3", ref: "ch.17 – Table 17.1 Sprinting Technique Errors, Causes, and Corrections (read from the slide image; 3rd ed.)" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "sprint_race"],
+    lookFor:
+      "Start: hand/stance width, front-knee angle, head position, first-stride angle, how early the trunk comes up. Max velocity: leg extension at push-off, foot turn-out, vertical bounce, lead-leg swing width, arm path, head/neck position.",
+    apply:
+      "Use as a checklist against the film: name the observed error, cite the listed cause as a hypothesis to check (not a diagnosis), and pick the matching correction drill.",
+  },
+
   // ── ExRx.net (pages read 2026-12-06; paraphrased) ──────────────────────────
   {
     id: "exrx-speed-components",
@@ -653,7 +668,7 @@ export const SOURCE_NOTES = {
   EXRX:
     "ExRx.net (educational site; cites secondary sources such as Bompa & Carrera, Craig, Merlau, Dintiman & Ward). Pages read 2026-12-06; site content can change.",
   NSCA3:
-    "NSCA Essentials of Strength Training and Conditioning, 3rd ed. (2008) instructor slide deck. Older edition than the 4th-ed. PDF; slide text only, so figures and tables (e.g. Table 17.1 sprint errors) were not available. Edition-specific numbers may differ from the 4th ed.",
+    "NSCA Essentials of Strength Training and Conditioning, 3rd ed. (2008) instructor slide deck. Older edition than the 4th-ed. PDF; slide text plus Table 17.1 (sprint errors, read from its slide image); other figures were not read. Edition-specific numbers may differ from the 4th ed.",
   BMG:
     "Workout Beast Guide workbook (user-supplied coaching templates). Not peer-reviewed; numbers are starting templates, not individual prescriptions.",
 } as const;
