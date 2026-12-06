@@ -1,4 +1,5 @@
 import { trpc } from "@/lib/trpc";
+import PrinciplesPanel from "@/components/PrinciplesPanel";
 import { useParams, Link } from "wouter";
 import { cn } from "@/lib/utils";
 import {
@@ -287,6 +288,8 @@ export default function Results() {
         {/* Results */}
         {result && (
           <div className="space-y-6">
+
+            <PrinciplesPanel sport={analysis.sport} movementType={analysis.movementType} />
 
             {/* Video Player + CapCut Editor */}
             {analysis.videoUrl && (

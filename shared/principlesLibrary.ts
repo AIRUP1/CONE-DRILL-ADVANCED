@@ -1,0 +1,367 @@
+/**
+ * Principles library ("movement memory").
+ *
+ * Maps training-science principles to the specific movements the app analyses,
+ * so a user can (a) understand WHY a movement works the way it does and
+ * (b) apply the matching training principle / method to it.
+ *
+ * SOURCES (all text below is PARAPHRASED, not quoted):
+ *   NSCA  = Essentials of Strength Training and Conditioning, 4th ed. The file the
+ *           user supplied contains only the TOC and chapters 1-3 (biomechanics,
+ *           muscle/neuromuscular anatomy, bioenergetics). The speed/agility/
+ *           plyometric chapters (e.g. ch.17-19) were NOT in that file, so no
+ *           principle here claims to come from them.
+ *   BMG   = "Workout Beast Guide" workbook supplied by the user (sheets:
+ *           Goals & Phases, Speed, BMG S&C Phase system, Sample Resistance
+ *           Program Sheet). It is a coach's template, not peer-reviewed.
+ *
+ * HONESTY RULES
+ *  - `basis` says how strong the link is:
+ *      "source"       the idea is stated in the supplied material
+ *      "application"  our mapping of a sourced idea onto a specific movement
+ *    A mapping is a coaching inference, never a measured result for the athlete.
+ *  - Numbers in `prescription` come from the BMG tables and are templates, not
+ *    individual programming. A qualified coach should adjust them.
+ *  - Nothing here is diagnosis; injury-risk wording is "exposure".
+ */
+import { COMBINE_DRILLS } from "./referenceLibrary";
+
+export type PrincipleSource = {
+  doc: "NSCA" | "BMG";
+  /** chapter / table / sheet reference (kept at section level; verify against your copy) */
+  ref: string;
+};
+
+/** Movement keys: Combine drill ids + sprint movements + sport-level fallbacks. */
+export type MovementKey =
+  | "forty"
+  | "shuttle"
+  | "three_cone"
+  | "vertical"
+  | "broad"
+  | "illinois"
+  | "sprint_max_velocity"
+  | "sprint_start"
+  | "sprint_accel"
+  | "sprint_race"
+  | "catching"
+  | "running";
+
+export type Principle = {
+  id: string;
+  title: string;
+  /** one-paragraph plain-language explanation (paraphrased) */
+  idea: string;
+  source: PrincipleSource;
+  basis: "source" | "application";
+  /** which movements this principle explains */
+  movements: MovementKey[];
+  /** what to LOOK FOR in the film to see the principle at work (or missing) */
+  lookFor: string;
+  /** how to APPLY it in training for these movements */
+  apply: string;
+  /** optional BMG-style template (sets/reps/%1RM); a template, not a prescription */
+  prescription?: string;
+};
+
+export const PRINCIPLES: Principle[] = [
+  // ── Mechanical / neuromuscular (NSCA ch.1-2) ───────────────────────────────
+  {
+    id: "movement-specificity",
+    title: "Train the movement pattern, not just the muscle",
+    idea:
+      "Strength carries over best when the training exercise resembles the sport movement in joint action, plane of motion and direction of force. The NSCA links joint movements to exercises and then to the sport actions they support.",
+    source: { doc: "NSCA", ref: "Ch.2 – exercise/joint-movement/sport mapping (Fig. 2.10) and Ch.1 – specificity" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "sprint_race", "shuttle", "three_cone", "illinois", "vertical", "broad", "running"],
+    lookFor:
+      "Which joints do the work in this movement (hip/knee/ankle extension in sprint & jumps; frontal-plane hip control in cuts) and in which plane.",
+    apply:
+      "Pick lifts and drills that load the SAME joint actions and plane: hip-dominant extension for starts and broad jump, single-leg frontal-plane work for cutting, triple-extension jumps for vertical.",
+  },
+  {
+    id: "force-velocity",
+    title: "Force–velocity: you can't have max force at max speed",
+    idea:
+      "Muscle produces less force the faster it shortens. Heavy, slow work trains the high-force end; light, fast or ballistic work trains the high-velocity end. Sprint top speed and jumps sit nearer the velocity end; the first steps of a start sit nearer the force end.",
+    source: { doc: "NSCA", ref: "Ch.1 – muscle force-velocity relationship" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "vertical", "broad"],
+    lookFor:
+      "Start/drive: long, powerful pushes behind the body (force end). Max velocity: very short contacts (velocity end). A drill that looks 'all force' or 'all speed' may be missing the other end.",
+    apply:
+      "Cover both ends: heavy compound lifts for force, plus fast/ballistic work (jumps, sprints, light high-velocity sets) for velocity.",
+    prescription: "BMG max-strength 75–95 %1RM; BMG power block high-velocity sets (see 'power-strength-ratio').",
+  },
+  {
+    id: "power-strength-ratio",
+    title: "Power = force × velocity; strength is the base",
+    idea:
+      "Power is the product of force and velocity, so raising maximal strength raises the ceiling for power, and power is what separates the sprint, jump and cut drills. Strength relative to body mass matters because the athlete has to move their own body.",
+    source: { doc: "NSCA", ref: "Ch.1 – strength, power, strength-to-mass ratio" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "vertical", "broad", "shuttle", "three_cone"],
+    lookFor:
+      "Output of the movement relative to body size: split times, jump height/distance. Poor output with good technique usually points to a force/power deficit rather than a technique fault.",
+    apply:
+      "Build max strength first (squat/hinge patterns), then convert it with power work. Track bodyweight alongside strength — gains that add mass without adding force can hurt jump and sprint results.",
+    prescription: "BMG phase table: max strength 75–95 %1RM (e.g. 3×6); power block 3×4 at the table’s power intensity, fast intent.",
+  },
+  {
+    id: "stretch-shortening",
+    title: "Stretch–shortening cycle: use the elastic 'rebound'",
+    idea:
+      "A quick pre-stretch (countermovement or landing) stores elastic energy and triggers the muscle spindle stretch reflex, so the following concentric action is stronger than from a dead start. Delay between stretch and push-off wastes it.",
+    source: { doc: "NSCA", ref: "Ch.2 – muscle spindle / stretch reflex; BMG – 'stretch reflex', 'rebound', 'plyometrics' phase items" },
+    basis: "source",
+    movements: ["vertical", "broad", "sprint_max_velocity", "shuttle", "three_cone", "illinois"],
+    lookFor:
+      "Vertical/broad: a smooth dip-and-go countermovement with no pause at the bottom. Max-velocity sprint & cuts: short, stiff ground contacts, with the plant leg absorbing and immediately re-driving.",
+    apply:
+      "Plyometric and rebound work (jumps, bounds, skater jumps with stick landings, hurdle jumps). Progress from landing control to repeated rebounds.",
+    prescription: "BMG: plyometric/rebound as a phase-3 item; BMG Speed sheet 'Explosion' lists box/hurdle/broad/lateral jumps.",
+  },
+  {
+    id: "eccentric-capacity",
+    title: "Braking is eccentric: train deceleration, not just acceleration",
+    idea:
+      "Slowing the body is done by muscles lengthening under load. Athletes who can absorb force eccentrically can brake harder and later, and the same ability helps protect tissue during landing and cutting.",
+    source: { doc: "NSCA", ref: "Ch.1 – eccentric/concentric muscle actions; BMG – 'negative eccentric', 'overspeed eccentric'" },
+    basis: "source",
+    movements: ["shuttle", "three_cone", "illinois", "vertical", "broad", "catching"],
+    lookFor:
+      "Plant: how fast speed falls over the last 2–3 steps, how low the hips sit, whether the knee tracks over the toes and the trunk stays controlled. Landing from a jump: soft, deep, stable.",
+    apply:
+      "Slow controlled negatives for strength; drop-and-catch (overspeed eccentric) for power; single-leg landings and deceleration drills before adding speed.",
+    prescription: "BMG: negative eccentric = slow controlled eccentric contraction (strength); overspeed eccentric = drop-and-catch (power).",
+  },
+  {
+    id: "lever-and-plane",
+    title: "Joint levers and planes decide where force goes",
+    idea:
+      "Force direction relative to the joint, and the plane the athlete moves in, change which muscles work and how much. Cuts and shuffles are frontal-plane problems; straight sprinting and jumping are mostly sagittal.",
+    source: { doc: "NSCA", ref: "Ch.1 – levers, planes of movement; BMG Goals & Phases – 'Direct forces' column (lever / all planes)" },
+    basis: "source",
+    movements: ["shuttle", "three_cone", "illinois", "forty", "sprint_max_velocity", "running"],
+    lookFor:
+      "Cuts: lateral lean, foot placement outside the centre of mass, hip/knee alignment in the frontal plane. Sprint: mostly sagittal — lateral arm cross-over or trunk sway is wasted motion.",
+    apply:
+      "Add frontal-plane and rotational work for cutting drills (lateral lunges, band walks, rotation throws); keep sprint work sagittal and tidy.",
+  },
+  {
+    id: "fiber-type-profile",
+    title: "Explosive events lean on fast-twitch qualities",
+    idea:
+      "Fast-twitch fibres produce more force and power but fatigue sooner; events needing short maximal bursts depend on them. Training intent (fast, maximal) is what recruits and develops them, not light slow reps.",
+    source: { doc: "NSCA", ref: "Ch.2 – muscle fibre types and event/sport demands; BMG – 'Fast-twitch' method" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "vertical", "broad", "shuttle", "three_cone"],
+    lookFor: "Not directly visible; infer from output and from whether every rep is performed at maximal intent.",
+    apply:
+      "Keep explosive work short and maximal-intent with full recovery; stop when speed or height drops.",
+    prescription: "BMG: 'Fast-twitch = quick explosive burst of movements'.",
+  },
+
+  // ── Energy systems (NSCA ch.3) ─────────────────────────────────────────────
+  {
+    id: "phosphagen-system",
+    title: "These drills are phosphagen work (0–6 s)",
+    idea:
+      "Events lasting up to ~6 s at maximal intensity run mainly on the phosphagen (ATP–PC) system; 6–30 s adds fast glycolysis. The 40, vertical, broad, and each shuttle/3-cone rep fall in or near the phosphagen window.",
+    source: { doc: "NSCA", ref: "Ch.3 – Table 3.2 (duration/intensity → primary energy system)" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "vertical", "broad", "shuttle", "three_cone", "illinois", "sprint_max_velocity"],
+    lookFor:
+      "Rep-to-rep fade: if split times or jump heights fall across reps, the session is no longer training speed/power, it is training fatigue.",
+    apply:
+      "Train the drill's own energy system: short maximal efforts with long recovery. 5–6 s drills belong to the phosphagen system; the 5-10-5 (~4–5 s) and 3-cone (~7 s) straddle phosphagen into fast glycolysis.",
+    prescription: "NSCA Table 3.6: 90–100 % max power, 5–10 s work, work:rest about 1:12 to 1:20 (e.g. 6 s sprint → 72–120 s rest).",
+  },
+  {
+    id: "interval-work-rest",
+    title: "Set the rest to match the system you want to train",
+    idea:
+      "Work-to-rest ratios determine which energy system is stressed. Very high power needs long rest to restore phosphagen; shorter rest shifts the load to glycolytic and oxidative systems.",
+    source: { doc: "NSCA", ref: "Ch.3 – Table 3.6 (interval training to train specific energy systems)" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "sprint_race", "shuttle", "three_cone", "illinois", "vertical", "broad"],
+    lookFor: "Not visible on film; check against the athlete's training log and rep-to-rep consistency.",
+    apply:
+      "Speed/power days: 90–100 % effort, 5–10 s, rest 1:12–1:20. Repeat-agility/conditioning days: 75–90 %, 15–30 s, rest 1:3–1:5. Don't mix the goals in one block.",
+    prescription: "NSCA Table 3.6 – 90–100 %: phosphagen, 5–10 s, 1:12–1:20 · 75–90 %: fast glycolysis, 15–30 s, 1:3–1:5 · 30–75 %: fast glycolysis + oxidative, 1–3 min, 1:3–1:4 · 20–30 %: oxidative, >3 min, 1:1–1:3.",
+  },
+  {
+    id: "football-demand",
+    title: "Football profile: power, COD, short bursts, long recovery",
+    idea:
+      "The Beast Guide sports table lists football as power, reaction, change-of-direction and strength-driven, mainly phosphagen, with a testosterone-driven (heavy/explosive) training emphasis and about a week of recovery after a game.",
+    source: { doc: "BMG", ref: "Goals & Phases – Sports Specific table (Football row)" },
+    basis: "source",
+    movements: ["forty", "shuttle", "three_cone", "vertical", "broad", "catching"],
+    lookFor: "Whether the athlete's film shows repeated short bursts being done at full quality.",
+    apply:
+      "Program strength → power → COD in sequence, and keep conditioning short-burst (phosphagen-weighted) rather than long steady work.",
+    prescription: "BMG Football row: Phos (phosphagen), program STR/PO/CO, progression via stability; ~4×15 min game, ~1 wk recovery.",
+  },
+
+  // ── Phase / periodization / method (BMG) ───────────────────────────────────
+  {
+    id: "phase-intensity-table",
+    title: "Phases: pick the %1RM and set/rep tier for the goal",
+    idea:
+      "The guide ties each phase to an intensity band and set/rep tiers (low → elite): endurance, hypertrophy, max strength, power.",
+    source: { doc: "BMG", ref: "Goals & Phases – Phases of Resistance table" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "vertical", "broad", "shuttle", "three_cone", "illinois", "catching"],
+    lookFor: "n/a (programming principle).",
+    apply:
+      "Speed/jump athletes typically spend the pre-season in max-strength then power phases; keep hypertrophy/endurance for early off-season or specific needs.",
+    prescription:
+      "BMG table — Endurance 30–50 %: 2×30 s / 3×45 s / 3×1 min / 4×12–15 · Hypertrophy 60–75 %: 2×6 / 3×5 / 3×12 / 4×12 · Max strength 75–95 %: 3×3 / 3×6 / 3×6+ / 4×6 · Power (as written in the guide) 95–100 %: 2×2 / 3×4 / 3×5 / 3×1–3. (Low / moderate / advanced / elite tiers.)",
+  },
+  {
+    id: "method-menu",
+    title: "Method menu: which technique drives which quality",
+    idea:
+      "The guide lists techniques (pyramid, iso holds, combination/compound, negative eccentric, overspeed eccentric, variation, progression, fast-twitch, 3-part failure, isolated, core/balance) with the quality each targets.",
+    source: { doc: "BMG", ref: "Goals & Phases – technique table; BMG S&C Phase system sheet" },
+    basis: "source",
+    movements: ["forty", "sprint_accel", "vertical", "broad", "shuttle", "three_cone", "illinois", "catching"],
+    lookFor: "n/a (programming principle).",
+    apply:
+      "Strength: negative eccentric. Power: overspeed eccentric, fast-twitch bursts, plyometrics. Stability/proprioception: core & balance alternating isolated movements. Endurance/GH: iso holds, 3-part failure.",
+  },
+  {
+    id: "speed-block",
+    title: "Speed-building block: flexibility → sprint/agility → core → explosion",
+    idea:
+      "The Speed sheet organises speed work as dynamic warm-up/mobility, sprint & agility drills (strides, build-ups, hills, bounding, leaning/knee starts, tags, ladders, cone drills, reaction/clap sprints, sled pushes/pulls, overspeed with bands), technique work for the acceleration phase (arm action, knee drives), core power, and explosion (jumps, bounds, lunges).",
+    source: { doc: "BMG", ref: "Speed sheet – Flexibility / Sprint-Agility / Core / Explosion / Acceleration technique columns" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "sprint_race", "shuttle", "three_cone", "illinois"],
+    lookFor: "Match the athlete's weakest phase on film to a column: start/drive → acceleration technique + sled work; top speed → overspeed/strides; cuts → agility drills + eccentric strength.",
+    apply:
+      "Warm up → technique → fast work → explosion → core, with quality over volume. Use leaning/knee starts, sled pushes and knee drives for the drive phase; strides, build-ups and bands for top speed.",
+  },
+  {
+    id: "recovery-by-demand",
+    title: "Recovery time follows the demand",
+    idea:
+      "Maximal neural/power sessions need more recovery than low-intensity work; the guide's sport table gives game durations and recovery windows alongside the energy system used.",
+    source: { doc: "BMG", ref: "Goals & Phases – Sports Specific table (Recovery period column); NSCA Ch.3 – ATP resynthesis" },
+    basis: "source",
+    movements: ["forty", "sprint_accel", "sprint_max_velocity", "vertical", "broad", "shuttle", "three_cone", "illinois"],
+    lookFor: "Quality drop across the session or across the week (slower splits, lower jumps).",
+    apply: "Stop a speed/power set when quality drops; schedule hard sessions with ≥48 h before the next maximal one for the same pattern.",
+  },
+
+  // ── Movement-specific applications (our mapping of the above) ──────────────
+  {
+    id: "app-start-drive",
+    title: "Start & drive: force end of the curve, push behind the body",
+    idea:
+      "The first steps are limited by how much horizontal force the athlete can push into the ground. Posture is forward-leaning and contacts are longer than at top speed.",
+    source: { doc: "NSCA", ref: "Ch.1 force-velocity + BMG Speed sheet (leaning starts, knee drives, sled pushes)" },
+    basis: "application",
+    movements: ["forty", "sprint_start", "sprint_accel"],
+    lookFor: "Shin angle at first contacts, trunk angle through the first 10 yd, whether the athlete stands up too early, push-off behind the hips.",
+    apply: "Heavy strength base + sled pushes/pulls, leaning/knee starts, knee-drive technique, short acceleration reps with full rest.",
+  },
+  {
+    id: "app-max-velocity",
+    title: "Max velocity: stiff, short contacts, tall posture",
+    idea:
+      "At top speed the limiting factor is how quickly force can be applied in a very short contact, so elasticity and posture matter more than raw push.",
+    source: { doc: "NSCA", ref: "Ch.1–2 force-velocity + stretch reflex; BMG Speed sheet (strides, build-ups, overspeed)" },
+    basis: "application",
+    movements: ["sprint_max_velocity", "sprint_race", "forty"],
+    lookFor: "Foot landing under the hips, ground contact time, step frequency, tall hips, heel recovery height, symmetric arm swing.",
+    apply: "Strides and build-ups, overspeed (assisted) runs, bounding/rebound plyometrics, tidy mechanics before adding volume.",
+  },
+  {
+    id: "app-cod-plant",
+    title: "Cutting: brake, plant outside the centre of mass, re-accelerate",
+    idea:
+      "Fast direction change is a braking skill first (eccentric), then a push-off skill. Low centre of mass, controlled plant leg and quick first steps out of the cut decide the time.",
+    source: { doc: "NSCA", ref: "Ch.1 eccentric action + planes; BMG negative/overspeed eccentric, agility drills" },
+    basis: "application",
+    movements: ["shuttle", "three_cone", "illinois"],
+    lookFor: "Entry/exit speed ratio, hip height at plant, knee tracking over the toes (valgus = exposure flag), trunk lean, number of steps to re-accelerate.",
+    apply: "Eccentric strength (Nordic, single-leg squat), deceleration drills before speed, lateral plyos with stick landings, frontal-plane hip strength, cone/ladder agility work.",
+  },
+  {
+    id: "app-jump-takeoff",
+    title: "Jumps: dip, arms, full triple extension",
+    idea:
+      "Vertical and broad jump results come from a fast countermovement, coordinated arm swing and full ankle–knee–hip extension; the broad jump adds a forward takeoff angle and a held landing.",
+    source: { doc: "NSCA", ref: "Ch.1 power + stretch-shortening; BMG Speed sheet 'Explosion' column" },
+    basis: "application",
+    movements: ["vertical", "broad"],
+    lookFor: "Countermovement depth/time, arm-swing timing, full extension at takeoff, takeoff angle (broad), landing absorption.",
+    apply: "Heavy squat/hinge for force, jump squats and box/hurdle/broad jumps for velocity, landing mechanics, arm-swing drills.",
+  },
+  {
+    id: "app-catching",
+    title: "Catching: absorb and stabilise through the shoulder complex",
+    idea:
+      "Catching combines reaction, hand–eye coordination and eccentric control of the shoulder girdle when the ball arrives. The guide lists reaction time and hand-eye coordination as explicit goals.",
+    source: { doc: "BMG", ref: "Goals & Phases – Program goals (Reaction time, Coordination); NSCA Ch.1 eccentric action" },
+    basis: "application",
+    movements: ["catching"],
+    lookFor: "Hands position and timing relative to the ball, shoulder/elbow control at contact, balance while moving.",
+    apply: "Reaction/hand-eye drills (e.g. tennis-ball drops, reaction catches), scapular and rotator-cuff stability, core/balance work.",
+  },
+];
+
+// ── Lookup ────────────────────────────────────────────────────────────────────
+const DRILL_ID_BY_MOVEMENT_TYPE: Record<string, MovementKey> = Object.fromEntries(
+  COMBINE_DRILLS.map((d) => [d.movementType, d.id as MovementKey])
+);
+
+const SPRINT_KEY_BY_LABEL: Record<string, MovementKey> = {
+  "Max-Velocity Sprint (side-on)": "sprint_max_velocity",
+  "Block / 3-Point Start & Drive Phase": "sprint_start",
+  "100m Race Film (broadcast)": "sprint_race",
+  "Acceleration (0–20 m)": "sprint_accel",
+};
+
+/** Resolve the app's (sport, movementType) pair to a movement key, or null. */
+export function movementKeyFor(sport: string, movementType: string): MovementKey | null {
+  if (DRILL_ID_BY_MOVEMENT_TYPE[movementType]) return DRILL_ID_BY_MOVEMENT_TYPE[movementType];
+  if (SPRINT_KEY_BY_LABEL[movementType]) return SPRINT_KEY_BY_LABEL[movementType];
+  if (sport === "catching") return "catching";
+  if (sport === "running") return "running";
+  if (sport === "sprint") return "sprint_max_velocity";
+  if (sport === "cone_drills") return "three_cone";
+  return null;
+}
+
+export function getPrinciplesFor(sport: string, movementType: string): Principle[] {
+  const key = movementKeyFor(sport, movementType);
+  if (!key) return [];
+  return PRINCIPLES.filter((p) => p.movements.includes(key));
+}
+
+export function getPrinciplesByMovementKey(key: MovementKey): Principle[] {
+  return PRINCIPLES.filter((p) => p.movements.includes(key));
+}
+
+export const SOURCE_NOTES = {
+  NSCA:
+    "Essentials of Strength Training and Conditioning, 4th ed. — the supplied file contains only the table of contents and chapters 1–3 (biomechanics, neuromuscular anatomy, bioenergetics). Speed, agility and plyometric chapters were not provided.",
+  BMG:
+    "Workout Beast Guide workbook (user-supplied coaching templates). Not peer-reviewed; numbers are starting templates, not individual prescriptions.",
+} as const;
+
+/**
+ * Compact block for the LLM system prompt. Instructs the model to USE these only
+ * to explain/prescribe, never as evidence of what the athlete did.
+ */
+export function formatPrinciplesForPrompt(sport: string, movementType: string, max = 8): string {
+  const list = getPrinciplesFor(sport, movementType).slice(0, max);
+  if (!list.length) return "";
+  const lines = list.map(
+    (p) => `- ${p.title} [${p.source.doc}${p.basis === "application" ? ", applied" : ""}]: ${p.idea} Look for: ${p.lookFor} Apply: ${p.apply}${p.prescription ? ` Template: ${p.prescription}` : ""}`
+  );
+  return `\nTraining principles that match this movement (use them to explain WHY a finding matters and to choose corrective training; they are general principles, NOT evidence of what this athlete did; templates are starting points that a qualified coach should adjust):\n${lines.join("\n")}`;
+}

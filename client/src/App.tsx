@@ -15,6 +15,7 @@ import BiomechanicsSearch from "./pages/BiomechanicsSearch";
 import Resources from "./pages/Resources";
 import ExRxDatabase from "./pages/ExRxDatabase";
 import SportBiomechanics from "./pages/SportBiomechanics";
+import Principles from "./pages/Principles";
 import NavBar from "./components/NavBar";
 
 function Router() {
@@ -33,6 +34,7 @@ function Router() {
         <Route path="/resources" component={Resources} />
         <Route path="/exrx" component={ExRxDatabase} />
         <Route path="/biomechanics" component={SportBiomechanics} />
+        <Route path="/principles" component={Principles} />
         <Route path="/404" component={NotFound} />
         <Route component={NotFound} />
       </Switch>

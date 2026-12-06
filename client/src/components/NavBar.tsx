@@ -21,6 +21,7 @@ const navLinks = [
   { href: "/cone-drills", label: "Cone Drills", icon: Dumbbell },
   { href: "/training-videos", label: "Videos", icon: PlaySquare },
   { href: "/biomechanics-search", label: "Research", icon: Brain },
+  { href: "/principles", label: "Principles", icon: Brain },
   { href: "/resources", label: "Resources", icon: BookOpen },
   { href: "/history", label: "History", icon: History },
 ];

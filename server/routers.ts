@@ -11,6 +11,7 @@ import { storagePut } from "./storage";
 import { createRequire } from "module";
 import express from "express";
 import { kindForMovement } from "@shared/referenceLibrary";
+import { formatPrinciplesForPrompt } from "@shared/principlesLibrary";
 import type { Express } from "express";
 const require = createRequire(import.meta.url);
 // eslint-disable-next-line @typescript-eslint/no-require-imports
@@ -144,7 +145,7 @@ Drill essentials:
 - Knee valgus at plant is the main ACL-risk flag in the cutting drills; describe it as exposure, never as a diagnosis.`,
   };
 
-  const systemPrompt = `${sportContext[sport] ?? sportContext.running}
+  const systemPrompt = `${sportContext[sport] ?? sportContext.running}${formatPrinciplesForPrompt(sport, movementType)}
   
 	You must return a detailed biomechanical analysis as structured JSON. Be specific, technical, and actionable.
 For coachingTips, ALWAYS include relevant ExRx.net URLs (exrxUrl) and exercise names (exrxExercise) to give athletes direct access to corrective exercises. Use real ExRx URLs like https://exrx.net/WeightExercises/[Muscle]/[ExerciseName] or https://exrx.net/Kinesiology/[Topic] or https://exrx.net/Sports/Sprint.

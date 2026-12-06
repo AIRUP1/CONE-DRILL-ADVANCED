@@ -203,3 +203,8 @@
 - [ ] "Select the athlete" click in the UI for multi-person footage
 - [ ] Rebuild ConeDrills.tsx on top of COMBINE_DRILLS; official per-position benchmarks
 - [ ] Async analysis job + polling for long/4K clips
+
+## Phase 17 – Principles memory
+- [x] shared/principlesLibrary.ts (NSCA ch.1-3 + Workout Beast Guide mapped to movements)
+- [x] /principles page, Results panel, AI prompt injection, tests, docs/PRINCIPLES_MEMORY.md
+- [ ] Add NSCA ch.17-19 (speed/agility/plyometrics) when that text is available
