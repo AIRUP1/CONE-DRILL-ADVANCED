@@ -37,6 +37,7 @@ export default function Principles() {
         <PrinciplesPanel movementKey={key} title="MATCHED PRINCIPLES" />
         <div className="text-[11px] text-muted-foreground space-y-1">
           <p><b>NSCA:</b> {SOURCE_NOTES.NSCA}</p>
+          <p><b>ExRx.net:</b> {SOURCE_NOTES.EXRX}</p>
           <p><b>Workout Beast Guide:</b> {SOURCE_NOTES.BMG}</p>
         </div>
       </div>

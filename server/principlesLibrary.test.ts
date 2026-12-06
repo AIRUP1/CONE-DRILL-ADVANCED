@@ -29,6 +29,13 @@ describe("principlesLibrary", () => {
     expect(p.prescription).toContain("1:12–1:20");
     expect(p.prescription).toContain("1:3–1:5");
   });
+  it("ExRx principles exist, cite an exrx.net page, and the speed profile keeps the sourced percentages", () => {
+    const ex = PRINCIPLES.filter((p) => p.source.doc === "EXRX");
+    expect(ex.length).toBeGreaterThanOrEqual(8);
+    for (const p of ex) expect(p.source.ref).toContain("exrx.net");
+    const prof = ex.find((p) => p.id === "exrx-speed-profile")!;
+    for (const n of ["45 %", "84 %", "93 %", "97 %"]) expect(prof.idea).toContain(n);
+  });
   it("prompt block labels principles as non-evidence", () => {
     const t = formatPrinciplesForPrompt("combine", "Vertical Jump");
     expect(t).toContain("NOT evidence");

@@ -15,6 +15,11 @@
  *           Goals & Phases, Speed, BMG S&C Phase system, Sample Resistance
  *           Program Sheet). It is a coach's template, not peer-reviewed.
  *
+ *   EXRX  = ExRx.net pages read on 2026-12-06: /Sports/Sprint, /Sports/FitnessComponents,
+ *           /Sports/HIIT, /Sports/Periodization, /ExInfo/TrainingPrinciples. ExRx is an
+ *           educational site that cites secondary sources (Bompa, Craig, Merlau,
+ *           Dintiman); `ref` gives the page URL. Paraphrased, never copied.
+ *
  * HONESTY RULES
  *  - `basis` says how strong the link is:
  *      "source"       the idea is stated in the supplied material
@@ -27,7 +32,7 @@
 import { COMBINE_DRILLS } from "./referenceLibrary";
 
 export type PrincipleSource = {
-  doc: "NSCA" | "BMG";
+  doc: "NSCA" | "BMG" | "EXRX";
   /** chapter / table / sheet reference (kept at section level; verify against your copy) */
   ref: string;
 };
@@ -255,6 +260,109 @@ export const PRINCIPLES: Principle[] = [
     apply: "Stop a speed/power set when quality drops; schedule hard sessions with ≥48 h before the next maximal one for the same pattern.",
   },
 
+  // ── ExRx.net (pages read 2026-12-06; paraphrased) ──────────────────────────
+  {
+    id: "exrx-speed-components",
+    title: "Speed has three parts: reaction, movement time, running speed",
+    idea:
+      "ExRx splits speed into reaction time, how fast a limb can move, and running speed (stride rate × stride length). Beyond strength, speed improves through starting ability, stride length after the initial acceleration, stride rate, speed endurance and sprint technique.",
+    source: { doc: "EXRX", ref: "exrx.net/Sports/Sprint – Components of Speed / Speed Training" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "sprint_race", "shuttle", "three_cone", "illinois"],
+    lookFor: "Reaction/first-move time off the start, stride length vs stride frequency through the run (step frequency is a measured metric when frame rate allows).",
+    apply: "Diagnose which component limits the athlete, then train it: reaction (react-to-signal starts), stride length/frequency (high-knee kicks, glute kickers, resisted running, high-speed sprints).",
+  },
+  {
+    id: "exrx-strength-foundation",
+    title: "Strength first: speed, power and agility depend on it",
+    idea:
+      "ExRx (citing Bompa) states an athlete cannot be fast or agile without being strong and powerful, and that more power comes mainly from higher force rather than from training at higher velocity alone. Balanced strength work is also linked to fewer sports injuries.",
+    source: { doc: "EXRX", ref: "exrx.net/Sports/Sprint; exrx.net/Sports/FitnessComponents" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "vertical", "broad", "shuttle", "three_cone", "illinois"],
+    lookFor: "Output below what technique suggests (slow 10-yd split with clean mechanics, low jump with good arm swing) points toward a force deficit.",
+    apply: "Keep a heavy-strength block ahead of or alongside speed/power work; do not replace it with speed drills alone.",
+  },
+  {
+    id: "exrx-speed-profile",
+    title: "Where max speed arrives: the 40 is mostly acceleration",
+    idea:
+      "In 1988 Olympic 100 m finalists, athletes were at about 45 % of top speed by 10 m, 84 % by 20 m, 93 % by 30 m, 97 % by 40 m and 100 % around 50–60 m. A 40-yard dash (36.6 m) therefore ends before top speed is fully reached.",
+    source: { doc: "EXRX", ref: "exrx.net/Sports/Sprint – Speed Analysis (Brüggemann & Glad, 1988 Seoul)" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "sprint_race"],
+    lookFor: "Compare the athlete's speed-by-distance curve to this shape; elite-level data are for 100 m sprinters, so a football player's curve will differ in absolute terms.",
+    apply: "Train the 40 as an acceleration event (drive mechanics, starts, force); use longer builds (flying 30s) to raise the top-speed ceiling.",
+  },
+  {
+    id: "exrx-sprint-phases",
+    title: "The four phases of each running step",
+    idea:
+      "Propulsion (foot pushes the body forward), drive (opposite thigh comes through to horizontal while the opposite arm, bent ~90°, swings forward and the ankle stays locked), landing (foot strikes and is pulled quickly under the body) and recovery (heel pulled toward the buttock as the other arm moves forward).",
+    source: { doc: "EXRX", ref: "exrx.net/Sports/Sprint – Running Step Phases (Bompa & Carrera 2015)" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "sprint_race", "running"],
+    lookFor: "Tag each phase on frame-by-frame film: thigh height in drive, ankle lock, landing under the hips, heel recovery, arm angle.",
+    apply: "Use the phase list as the checklist for technique cues and drills (knee drives, A-skips, arm-action drills).",
+  },
+  {
+    id: "exrx-sprint-rest",
+    title: "Rest long enough for quality sprint reps (>~6 min can help speed)",
+    idea:
+      "ExRx notes that short rest between sprints, used to adapt the phosphagen system, does not appear to help motor-skill learning; rests beyond ~6 minutes may improve speed more (Merlau 2005). Phosphagen (PCr) recovery after a 30 s maximal sprint was ~64 % at 90 s and ~85 % at 6 min in cycling data, and full recovery after repeated sprints can take longer.",
+    source: { doc: "EXRX", ref: "exrx.net/Sports/Sprint – Recovery Periods; exrx.net/Sports/HIIT" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "sprint_race", "vertical", "broad"],
+    lookFor: "Rep-to-rep split times: a falling trend means rest was too short for a speed session.",
+    apply: "Speed-quality sessions: few reps, long rest (NSCA gives 1:12–1:20; ExRx suggests up to 6+ min). Short-rest sprint intervals are conditioning, not speed development. These are two sources giving overlapping ranges — start with the longer rest.",
+    prescription: "ExRx HIIT example: 100 % sprint 5–10 s, 4 min walk, repeat; 2–3 non-consecutive days/week, ideally not on lift days.",
+  },
+  {
+    id: "exrx-agility-specific",
+    title: "Agility is specific — and must be reactive",
+    idea:
+      "Agility is changing direction quickly without losing speed, balance or body control, and it is specific to the movement pattern. Pre-planned drills let athletes anticipate the next move, so include responding to a directional cue. Drills run unchanged all year stop producing gains because distance and intensity stay constant.",
+    source: { doc: "EXRX", ref: "exrx.net/Sports/Sprint – Agility Training; exrx.net/Sports/FitnessComponents (Agility)" },
+    basis: "source",
+    movements: ["shuttle", "three_cone", "illinois", "catching"],
+    lookFor: "The 5-10-5 and 3-cone are pre-planned drills: they test closed-skill COD, not reactive agility. Good times don't prove game agility.",
+    apply: "Train the combine pattern for the test, then add reactive drills (react to a called/visual direction) and vary distances and intensity across the season.",
+  },
+  {
+    id: "exrx-warmup-stretching",
+    title: "Dynamic warm-up before speed work; static stretch afterwards",
+    idea:
+      "ExRx recommends dynamic stretches before speed, agility and power training and static flexibility work at the end of the session, because strength and power can be reduced for up to about an hour after static stretching (Evetovich 2003; Young 2003).",
+    source: { doc: "EXRX", ref: "exrx.net/Sports/FitnessComponents – Flexibility" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "vertical", "broad", "shuttle", "three_cone", "illinois"],
+    lookFor: "n/a (session design). Check what the athlete did before the filmed attempt if numbers look low.",
+    apply: "Warm up with movement-specific dynamic work and progressive build-up runs before filmed or tested attempts; keep static stretches for after.",
+  },
+  {
+    id: "exrx-variation-periodization",
+    title: "Vary the load and block the year (accumulate → transmute → realize)",
+    idea:
+      "The same exercises and loads for too long cause accommodation. ExRx describes block periodization for advanced athletes: an accumulation block (general, high volume, 1–6 wk), a transmutation block (sport-specific, high intensity, 2–4 wk) and a realization block (taper/peak, low volume, 1–2 wk), with testing or competition at the end. Variations should be subtle so specificity is kept.",
+    source: { doc: "EXRX", ref: "exrx.net/ExInfo/TrainingPrinciples; exrx.net/Sports/Periodization" },
+    basis: "source",
+    movements: ["forty", "sprint_accel", "sprint_max_velocity", "vertical", "broad", "shuttle", "three_cone", "illinois"],
+    lookFor: "Plateaus in the athlete's testing history when the program hasn't changed.",
+    apply: "Sequence strength → speed/power → test-specific practice → taper before a Combine-style test; change stimulus modestly (e.g. 5–10 % load swings, light/heavy days).",
+    prescription: "ExRx block table — Accumulation 1–6 wk, low intensity/high volume · Transmutation 2–4 wk, high/moderate · Realization 1–2 wk, high/low.",
+  },
+  {
+    id: "exrx-football-sprint",
+    title: "Football sprint demand: 10–40 yd with ~25–30 s between",
+    idea:
+      "Average sprint distances and rest between sprints reported for sports show football at 10–40 yd with roughly 25–30 s between sprints, which fits the phosphagen/fast-glycolytic profile.",
+    source: { doc: "EXRX", ref: "exrx.net/Sports/Sprint – Average Sprint Distances and Rest Intervals (Dintiman & Ward 2003)" },
+    basis: "source",
+    movements: ["forty", "sprint_accel", "shuttle", "three_cone", "catching"],
+    lookFor: "n/a (programming context).",
+    apply: "Use for the repeat-sprint/conditioning days (short sprints, 25–30 s rest), separate from the long-rest speed-quality days.",
+  },
+
   // ── Movement-specific applications (our mapping of the above) ──────────────
   {
     id: "app-start-drive",
@@ -349,6 +457,8 @@ export function getPrinciplesByMovementKey(key: MovementKey): Principle[] {
 export const SOURCE_NOTES = {
   NSCA:
     "Essentials of Strength Training and Conditioning, 4th ed. — the supplied file contains only the table of contents and chapters 1–3 (biomechanics, neuromuscular anatomy, bioenergetics). Speed, agility and plyometric chapters were not provided.",
+  EXRX:
+    "ExRx.net (educational site; cites secondary sources such as Bompa & Carrera, Craig, Merlau, Dintiman & Ward). Pages read 2026-12-06; site content can change.",
   BMG:
     "Workout Beast Guide workbook (user-supplied coaching templates). Not peer-reviewed; numbers are starting templates, not individual prescriptions.",
 } as const;
