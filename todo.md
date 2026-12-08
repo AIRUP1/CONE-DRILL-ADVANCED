@@ -208,3 +208,7 @@
 - [x] shared/principlesLibrary.ts (NSCA ch.1-3 + Workout Beast Guide mapped to movements)
 - [x] /principles page, Results panel, AI prompt injection, tests, docs/PRINCIPLES_MEMORY.md
 - [x] NSCA 3rd-ed slides (ch.16, 17, 19) added; 4th-ed ch.17-19 still not available
+
+## Phase 18 – Multi-sport match analytics
+- [x] shared/sportProfiles.ts, pose_service/match_analytics.py (+tests), docs/MULTI_SPORT_MATCH_ANALYTICS.md
+- [ ] Ball detector, ByteTrack player stage, team/ID, trained shot classifier, calibration UI
