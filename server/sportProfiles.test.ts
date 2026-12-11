@@ -24,5 +24,11 @@ describe("sportProfiles", () => {
       expect(s.actions.length).toBeGreaterThan(2);
     }
   });
+  it("american football profile uses NFL tracking-style event names and field extent", () => {
+    const f = getSportProfile("american_football")!;
+    expect(f.events).toEqual(expect.arrayContaining(["ball_snap", "pass_forward", "tackle"]));
+    expect(f.surface.lengthM).toBeCloseTo(109.7, 1);
+    expect(f.surface.widthM).toBeCloseTo(48.8, 1);
+  });
   it("returns null for unknown sport", () => expect(getSportProfile("nope")).toBeNull());
 });

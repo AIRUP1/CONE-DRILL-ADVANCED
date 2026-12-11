@@ -212,3 +212,7 @@
 ## Phase 18 – Multi-sport match analytics
 - [x] shared/sportProfiles.ts, pose_service/match_analytics.py (+tests), docs/MULTI_SPORT_MATCH_ANALYTICS.md
 - [ ] Ball detector, ByteTrack player stage, team/ID, trained shot classifier, calibration UI
+
+## Phase 19 – Football (American) analytics
+- [x] pose_service/football_analytics.py (+11 tests), profile update, docs/FOOTBALL_ANALYTICS.md
+- [ ] Player detector/tracker, jersey ID, auto field-line calibration, ball tracking
