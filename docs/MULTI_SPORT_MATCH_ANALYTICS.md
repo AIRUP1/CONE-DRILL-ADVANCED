@@ -32,7 +32,7 @@ Source: *Padel Match Analytics Using YOLO Segmentation, Pose Estimation, Court H
 Per sport: fixed-camera match footage (≥50 fps; ≥120 fps for table tennis), court-landmark clicks, ball boxes, hit labels with shot type, team/colour labels. Without labelled ball data stage 2 cannot be trusted.
 
 ## Sport profiles (`shared/sportProfiles.ts`)
-Padel, tennis, pickleball, badminton, table tennis, squash, volleyball, basketball, soccer, and track/combine sprint. Each defines the surface size, players, ball, homography landmarks, events, shot taxonomy, rally logic, known hard problems, camera and minimum fps. Dimensions are standard rule sizes — verify per venue.
+Padel, tennis, pickleball, badminton, table tennis, squash, volleyball, basketball, and track/combine sprint. Each defines the surface size, players, ball, homography landmarks, events, shot taxonomy, rally logic, known hard problems, camera and minimum fps. Dimensions are standard rule sizes — verify per venue.
 
 ## Risks / licensing
 - Ultralytics YOLO11 is AGPL-3.0 (or commercial licence): check before shipping a closed product. Check ByteTrack and any dataset licences too.
