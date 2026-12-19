@@ -1,0 +1,1 @@
+ALTER TABLE `analysisResults` ADD `technicalAnalysis` json;

@@ -1,0 +1,6 @@
+flask>=3.0
+numpy>=1.26
+opencv-python-headless>=4.9      # opencv-contrib-python-headless if you want dnn_superres (SR_MODEL_PATH)
+ultralytics>=8.3                 # YOLO11 pose; downloads yolo11n-pose.pt on first run
+mediapipe>=0.10
+pytest>=8                        # tests only: python -m pytest pose_service
