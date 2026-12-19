@@ -10,7 +10,8 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Link, useLocation } from "wouter";
-import { Activity, BookOpen, Brain, ChevronDown, Database, Dumbbell, FlaskConical, History, LogOut, PlaySquare, Upload, Users, Zap } from "lucide-react";
+import { CONE_DRILL_BUILDER_URL } from "@/components/BuilderLink";
+import { Activity, BookOpen, ExternalLink, Brain, ChevronDown, Database, Dumbbell, FlaskConical, History, LogOut, PlaySquare, Upload, Users, Zap } from "lucide-react";
 import { trpc } from "@/lib/trpc";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
@@ -83,6 +84,15 @@ export default function NavBar() {
               </div>
             </Link>
           ))}
+          <a
+            href={CONE_DRILL_BUILDER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 text-muted-foreground hover:text-foreground hover:bg-white/5"
+          >
+            <ExternalLink className="w-4 h-4" />
+            Builder
+          </a>
           {/* More dropdown for ExRx + Biomechanics */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>

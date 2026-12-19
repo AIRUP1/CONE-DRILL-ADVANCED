@@ -1,5 +1,6 @@
 import { trpc } from "@/lib/trpc";
 import PrinciplesPanel from "@/components/PrinciplesPanel";
+import BuilderLink from "@/components/BuilderLink";
 import { useParams, Link } from "wouter";
 import { cn } from "@/lib/utils";
 import {
@@ -290,6 +291,7 @@ export default function Results() {
           <div className="space-y-6">
 
             <PrinciplesPanel sport={analysis.sport} movementType={analysis.movementType} />
+            <BuilderLink label="Design a drill from these results in Cone Drill Builder" />
 
             {/* Video Player + CapCut Editor */}
             {analysis.videoUrl && (

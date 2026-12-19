@@ -19,6 +19,7 @@ import { useLocation } from "wouter";
 import { toast } from "sonner";
 import CaptureStudio from "@/components/CaptureStudio";
 import { Camera } from "lucide-react";
+import BuilderLink from "@/components/BuilderLink";
 import { COMBINE_DRILLS, SPRINT_MOVEMENTS } from "@shared/referenceLibrary";
 
 const SPORTS = [
@@ -311,6 +312,7 @@ export default function Analyze() {
                 <> <strong>Tip:</strong> {COMBINE_DRILLS.find((d) => d.movementType === selectedMovement)?.calibration}</>
               )}
             </p>
+            <p className="mb-3"><BuilderLink /></p>
             <div className="flex flex-wrap items-center gap-4">
               <label className="text-sm flex items-center gap-2">
                 Pixels per metre
