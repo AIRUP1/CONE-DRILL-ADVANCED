@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social Studio Platform - 3D Interactive Explorer</title>
+<style>
+:root{--bg:#070b1a;--card:#0e1638;--line:#2a3a7a;--fb:#1877f2;--ig:#e1306c;--x:#9aa4b2;--cy:#22d3ee;--vi:#7c4dff;--tx:#fff;--sub:#c3cfff;--mu:#8fa0d8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Calibri,"Segoe UI",Arial,sans-serif;background:radial-gradient(ellipse at 20% 0,#16265e,#070b1a 60%) fixed;color:var(--tx);min-height:100vh}
+header{position:sticky;top:0;z-index:20;display:flex;gap:18px;align-items:center;padding:12px 28px;background:rgba(7,11,26,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header b{font-size:18px;letter-spacing:.5px}header a{color:var(--sub);text-decoration:none;font-size:14px}header a:hover{color:var(--cy)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;padding:60px 28px 30px;max-width:1280px;margin:auto}
+.hero h1{font-size:54px;margin:0 0 12px;line-height:1.05}.hero p{color:var(--sub);font-size:19px;max-width:520px}
+.pill{display:inline-block;padding:5px 14px;border-radius:99px;font-size:13px;font-weight:700;margin-right:8px}
+.scene{perspective:1100px;height:420px;padding-top:50px;display:flex;align-items:center;justify-content:center}
+.stack{position:relative;width:340px;height:340px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-35deg);transition:transform .1s}
+.slab{position:absolute;left:0;width:340px;height:340px;border-radius:14px;border:1px solid rgba(255,255,255,.35);box-shadow:0 0 30px rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:flex-end;padding:14px;font-weight:700;font-size:15px;letter-spacing:2px;transition:transform .4s}
+section{max-width:1280px;margin:auto;padding:46px 28px}
+h2{font-size:34px;margin:0 0 6px}.lead{color:var(--sub);margin:0 0 22px}
+.grid{display:grid;gap:18px}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}
+.card{background:rgba(14,22,56,.88);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.tilt{transform-style:preserve-3d;transition:transform .15s ease-out;will-change:transform}
+.tilt h3{margin:8px 0;transform:translateZ(30px)}.tilt p,.tilt li{color:var(--sub);font-size:15px}
+.dot{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;transform:translateZ(45px);box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.tabs{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.tab,.btn{background:#16204f;color:var(--sub);border:1px solid var(--line);padding:9px 16px;border-radius:10px;cursor:pointer;font:inherit;font-weight:700}
+.tab.on,.btn.pri{background:var(--fb);color:#fff;border-color:var(--fb)}.btn:hover,.tab:hover{filter:brightness(1.2)}
+table{width:100%;border-collapse:collapse;font-size:14px}th{background:#1d2c6b;text-align:left}td,th{padding:8px 10px;border:1px solid var(--line)}td:last-child,th:last-child{text-align:right}
+tr.tot td{font-weight:800;background:#1b2a66}
+.big{font-size:40px;font-weight:800}.mu{color:var(--mu);font-size:13px}
+.bar{height:22px;border-radius:6px;margin:4px 0}.bars div span{font-size:13px;color:var(--sub)}
+input[type=range]{width:100%}label{font-size:14px;color:var(--sub)}
+textarea,input[type=file],select{width:100%;background:#0a1030;color:#fff;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit}
+canvas,video,img.pv{width:100%;max-height:360px;background:#000;border-radius:12px;object-fit:contain}
+.log{background:#0a1030;border:1px solid var(--line);border-radius:10px;padding:10px;min-height:90px;font-family:"Courier New",monospace;font-size:13px;color:#9be7ff;white-space:pre-wrap}
+.chk label{margin-right:16px}
+code{background:#0a1030;padding:2px 6px;border-radius:5px;color:#9be7ff}
+.flow{display:flex;gap:10px;flex-wrap:wrap}.flow div{flex:1;min-width:140px;padding:12px;border-radius:12px;background:#121c45;border:1px solid var(--line);font-size:14px;color:var(--sub)}.flow b{display:block;color:#fff;margin-bottom:4px}
+footer{text-align:center;color:var(--mu);padding:30px;font-size:13px}
+@media(max-width:900px){.hero,.g3,.g4,.g2{grid-template-columns:1fr}.hero h1{font-size:38px}}
+</style>
+</head>
+<body>
+<header><b>Social Studio</b><a href="#arch">Architecture</a><a href="#studio">Studio simulator</a><a href="#fb">Facebook</a><a href="#cost">Cost explorer</a><a href="Social-Studio-3D-Cinematic-Deck.pptx">Download deck</a></header>
+
+<div class="hero">
+  <div>
+    <span class="pill" style="background:var(--fb)">Facebook</span><span class="pill" style="background:var(--ig)">Instagram</span><span class="pill" style="background:#5b6477">X</span>
+    <h1>Compose once.<br>Publish everywhere.</h1>
+    <p>Interactive 3D explorer for the architecture, Facebook integration and Basic / Medium / Advanced operating cost of a text, video, photo-to-video and video-upload platform. Move your mouse over the stack.</p>
+  </div>
+  <div class="scene" id="scene"><div class="stack" id="stack"></div></div>
+</div>
+
+<section id="arch">
+  <h2>Architecture</h2><p class="lead">Six layers. Hover a card to tilt it; click a card or a slab in the 3D stack to lift that layer and read what it contains.</p>
+  <div class="grid g3" id="layers"></div>
+  <div class="card" style="margin-top:18px"><b id="layerTitle">Select a layer</b><p id="layerText" class="lead" style="margin:6px 0 0">Click a slab in the 3D stack above.</p></div>
+  <h2 style="margin-top:38px;font-size:26px">Pipelines</h2>
+  <div class="grid g3">
+    <div class="card tilt"><h3>Video upload</h3><div class="flow"><div><b>Upload</b>resumable chunks</div><div><b>Probe</b>ffprobe</div><div><b>Transcode</b>1080/720/480</div><div><b>Moderate</b>auto + human</div><div><b>Publish</b>per network</div></div></div>
+    <div class="card tilt"><h3>Photo to video</h3><div class="flow"><div><b>Still</b>upload image</div><div><b>Motion</b>preset or prompt</div><div><b>Generate</b>GPU queue</div><div><b>Finish</b>music, captions</div></div></div>
+    <div class="card tilt"><h3>Text post</h3><div class="flow"><div><b>Compose</b>validate limits</div><div><b>Queue</b>per network</div><div><b>Adapt</b>FB / IG / X</div><div><b>Record</b>post ids</div></div></div>
+  </div>
+</section>
+
+<section id="studio">
+  <h2>Studio simulator</h2>
+  <p class="lead">Runs entirely in your browser. Nothing is uploaded or posted. Photo-to-video really renders a motion clip from your image (Ken Burns style) using canvas and MediaRecorder.</p>
+  <div class="card">
+    <div class="tabs" id="tabs"><button class="tab on" data-t="text">Text</button><button class="tab" data-t="video">Video (upload)</button><button class="tab" data-t="p2v">Photo to video</button></div>
+    <div class="grid g2">
+      <div>
+        <div id="pane-text"><label>Post text</label><textarea id="txt" rows="6" placeholder="What do you want to share?"></textarea><div class="mu" id="count"></div></div>
+        <div id="pane-video" hidden><label>Choose a video file</label><input type="file" id="vf" accept="video/*"><p class="mu">Local preview only. Real uploads would go to resumable storage URLs.</p><video id="vp" controls hidden></video></div>
+        <div id="pane-p2v" hidden><label>Choose a photo</label><input type="file" id="pf" accept="image/*">
+          <label style="display:block;margin-top:10px">Motion</label><select id="mot"><option value="zoomin">Slow zoom in</option><option value="zoomout">Zoom out</option><option value="panl">Pan left to right</option><option value="panr">Pan right to left</option></select>
+          <label style="display:block;margin-top:10px">Duration: <span id="durv">5</span>s</label><input type="range" id="dur" min="3" max="10" value="5">
+          <button class="btn pri" id="gen" style="margin-top:12px">Generate clip</button>
+          <canvas id="cv" width="540" height="960" hidden style="margin-top:12px;max-height:420px"></canvas><video id="gv" controls hidden style="margin-top:12px"></video></div>
+      </div>
+      <div>
+        <label>Publish to</label>
+        <div class="chk" style="margin:8px 0 14px"><label><input type="checkbox" class="net" value="Facebook" checked> Facebook</label><label><input type="checkbox" class="net" value="Instagram" checked> Instagram</label><label><input type="checkbox" class="net" value="X"> X</label></div>
+        <button class="btn pri" id="pub">Simulate publish</button>
+        <div class="log" id="log" style="margin-top:12px">Ready.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="fb">
+  <h2>Facebook integration</h2><p class="lead">Login, permissions, then publishing through the Graph API. See <code>FACEBOOK_INTEGRATION.md</code> and <code>src/facebook/publish.js</code>.</p>
+  <div class="grid g3">
+    <div class="card tilt"><div class="dot" style="background:var(--fb)">1</div><h3>Facebook Login</h3><p>OAuth 2.0 code flow, exchange for a long-lived token, then <code>/me/accounts</code> for Page tokens.</p></div>
+    <div class="card tilt"><div class="dot" style="background:var(--vi)">2</div><h3>Permissions</h3><p><code>pages_show_list</code>, <code>pages_manage_posts</code>, <code>pages_read_engagement</code>, <code>publish_video</code>, <code>instagram_basic</code>, <code>instagram_content_publish</code>.</p></div>
+    <div class="card tilt"><div class="dot" style="background:var(--ig)">3</div><h3>Publish</h3><p>Page <code>/feed</code>, <code>/photos</code>, <code>/videos</code>, <code>/video_reels</code>; Instagram container then <code>media_publish</code>.</p></div>
+  </div>
+</section>
+
+<section id="cost">
+  <h2>Cost explorer</h2><p class="lead">Pick a tier. All figures are USD per month planning estimates, not quotes.</p>
+  <div class="tabs" id="tiers"></div>
+  <div class="grid g2">
+    <div class="card"><table id="ct"></table></div>
+    <div>
+      <div class="card"><div class="mu">Total per month</div><div class="big" id="tot"></div><div class="mu" id="sub"></div><div class="bars" id="bars" style="margin-top:12px"></div></div>
+      <div class="card" style="margin-top:18px"><b>What-if: photo-to-video volume</b>
+        <label style="display:block;margin-top:8px">Clips per month: <span id="pv"></span></label><input type="range" id="p2v" min="0" max="2000000" step="500">
+        <div class="mu">Generation cost at this tier: <b id="pc" style="color:#fff"></b> (<span id="pu"></span> per clip)</div></div>
+    </div>
+  </div>
+</section>
+<footer>Facebook, Instagram and X are trademarks of their owners. Estimates only; verify vendor pricing. Hero artwork generated with Canva AI.</footer>
+
+<script>
+const DATA = {"basic":{"name":"Basic","tag":"Launch / MVP","mau":10000,"videos":3000,"p2v":1500,"p2vUnit":0.2,"rows":[["Video transcoding",162],["Object storage",23],["CDN egress",120],["Photo-to-video generation",300],["Content moderation (auto)",18.240000000000002],["App compute (2 small containers)",120],["Managed Postgres (single node)",70],["Redis cache + queue",35],["Object storage ops + CDN base",40],["Monitoring, logs, secrets",60],["Domains, email, misc",25],["X API (Basic access tier, last-known list price)",200],["Facebook + Instagram Graph API",0],["Part-time DevOps / on-call (0.25 FTE)",4000],["Support + moderation (0.25 FTE)",2500]],"variable":623.24,"fixed":350,"api":200,"human":6500,"total":7673.24,"perMAU":0.767324},"medium":{"name":"Medium","tag":"Growth","mau":250000,"videos":60000,"p2v":40000,"p2vUnit":0.08,"rows":[["Video transcoding",3240],["Object storage",800],["CDN egress",3150.0000000000005],["Photo-to-video generation",3200],["Content moderation (auto)",300],["Kubernetes cluster (autoscaled, 3 AZ)",3500],["Managed Postgres HA + read replicas",1800],["Redis cluster",600],["Search / feed index",900],["Event streaming + queues",500],["GPU pool for photo-to-video (2x L4/A10 class)",1500],["Observability stack",800],["WAF, secrets, security tooling",400],["X API (Pro-class access, last-known list price)",5000],["Facebook + Instagram Graph API",0],["Platform / SRE team (3 FTE)",45000],["Trust & safety + support (2 FTE)",12000]],"variable":10690,"fixed":10000,"api":5000,"human":57000,"total":82690,"perMAU":0.33076},"advanced":{"name":"Advanced","tag":"Scale / Enterprise","mau":3000000,"videos":1200000,"p2v":1000000,"p2vUnit":0.03,"rows":[["Video transcoding",45000],["Object storage",6000],["CDN egress",10800],["Photo-to-video generation",30000],["Content moderation (auto)",4079.9999999999995],["Multi-region Kubernetes (3 regions)",38000],["Distributed SQL / sharded Postgres",22000],["Cache tier (global)",6000],["Search + vector index",9000],["Kafka-class streaming",8000],["GPU fleet, reserved (photo-to-video + ranking)",30000],["Observability + tracing",12000],["WAF, DDoS, security, compliance tooling",5000],["X API (Enterprise-class contract, negotiated, placeholder)",42000],["Facebook + Instagram Graph API",0],["Platform / SRE / data team (14 FTE)",210000],["Trust & safety + support (12 FTE)",90000]],"variable":95880,"fixed":130000,"api":42000,"human":300000,"total":567880,"perMAU":0.18929333333333334}};
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const fmt=n=>"$"+Math.round(n).toLocaleString("en-US");
+
+/* 3D stack */
+const LAYERS=[
+ ["CLIENTS","#2d6bff","Web, iOS, Android and the Creator Studio. Compose text, record or upload video, animate photos."],
+ ["EDGE","#22a6d9","CDN, WAF, API gateway and OAuth 2.0 auth. Rate limits and tenant isolation live here."],
+ ["SERVICES","#7c4dff","Composer, Upload, Scheduler and the Facebook / Instagram / X adapters. Stateless and horizontally scaled."],
+ ["MEDIA PIPELINE","#e1306c","Transcode, photo-to-video generation, thumbnails, captions, automated moderation. Queue-driven on CPU/GPU pools."],
+ ["DATA","#f59e0b","Postgres for metadata, Redis for cache and queues, object storage for media, a search index."],
+ ["PLATFORM APIs","#10b981","Facebook Graph API, Instagram Graph API and X API v2, called only from adapters."]];
+const stack=$("#stack");
+LAYERS.forEach(([n,c,t],i)=>{const d=document.createElement("div");d.className="slab";d.textContent=n;d.style.background=c+"cc";d.style.transform=`translateZ(${(5-i)*46}px)`;d.dataset.i=i;d.onclick=()=>sel(i);stack.appendChild(d)});
+function sel(i){$("#layerTitle").textContent=LAYERS[i][0];$("#layerText").textContent=LAYERS[i][2];$$(".slab").forEach((s,k)=>s.style.transform=`translateZ(${(5-k)*46+(k===i?30:0)}px)`)}
+$("#scene").addEventListener("mousemove",e=>{const r=e.currentTarget.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;stack.style.transform=`rotateX(${58-y*20}deg) rotateZ(${-35+x*40}deg)`});
+const L=$("#layers");LAYERS.forEach(([n,c,t],i)=>{L.insertAdjacentHTML("beforeend",`<div class="card tilt" style="cursor:pointer" onclick="sel(${i})"><div class="dot" style="background:${c}">${n[0]}</div><h3>${n}</h3><p>${t}</p></div>`)});
+/* tilt */
+document.addEventListener("mousemove",e=>{$$(".tilt").forEach(el=>{const r=el.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){el.style.transform="";return}const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;el.style.transform=`perspective(700px) rotateY(${x*12}deg) rotateX(${-y*12}deg) translateZ(8px)`})});
+
+/* studio */
+let mode="text";
+$$("#tabs .tab").forEach(b=>b.onclick=()=>{mode=b.dataset.t;$$("#tabs .tab").forEach(x=>x.classList.toggle("on",x===b));["text","video","p2v"].forEach(k=>$("#pane-"+k).hidden=k!==mode)});
+const txt=$("#txt");txt.oninput=()=>{$("#count").textContent=txt.value.length+" chars (X text limit is 280 on standard accounts)"};
+$("#vf").onchange=e=>{const f=e.target.files[0];if(!f)return;const v=$("#vp");v.src=URL.createObjectURL(f);v.hidden=false};
+$("#dur").oninput=e=>$("#durv").textContent=e.target.value;
+let photo=null,clipBlob=null;
+$("#pf").onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>{photo=im;draw(0)};im.src=URL.createObjectURL(f);$("#cv").hidden=false};
+function draw(t){const c=$("#cv"),g=c.getContext("2d"),m=$("#mot").value;g.fillStyle="#000";g.fillRect(0,0,c.width,c.height);if(!photo)return;
+ const base=Math.max(c.width/photo.width,c.height/photo.height);let s=base,ox=0;
+ if(m==="zoomin")s=base*(1+.25*t);if(m==="zoomout")s=base*(1.25-.25*t);if(m==="panl"){s=base*1.25;ox=(t-.5)*(photo.width*s-c.width)*.9}if(m==="panr"){s=base*1.25;ox=(.5-t)*(photo.width*s-c.width)*.9}
+ const w=photo.width*s,h=photo.height*s;g.drawImage(photo,(c.width-w)/2-ox,(c.height-h)/2,w,h)}
+$("#gen").onclick=async()=>{if(!photo){log("Choose a photo first.");return}
+ const c=$("#cv"),d=+$("#dur").value*1000;let rec;try{rec=new MediaRecorder(c.captureStream(30),{mimeType:MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm"})}catch(e){log("MediaRecorder not supported in this browser.");return}
+ const ch=[];rec.ondataavailable=e=>ch.push(e.data);rec.onstop=()=>{clipBlob=new Blob(ch,{type:"video/webm"});const v=$("#gv");v.src=URL.createObjectURL(clipBlob);v.hidden=false;log("Photo-to-video clip ready ("+(clipBlob.size/1024|0)+" KB, webm). In production this is MP4 H.264/AAC from the GPU queue.")};
+ rec.start();const t0=performance.now();(function f(n){const t=Math.min(1,(n-t0)/d);draw(t);if(t<1)requestAnimationFrame(f);else rec.stop()})(t0);log("Generating "+d/1000+"s clip...")};
+function log(s){const l=$("#log");l.textContent+=(l.textContent==="Ready."?"":"\n")+s;if(l.textContent.startsWith("Ready.")&&false)0}
+$("#pub").onclick=()=>{const nets=$$(".net:checked").map(x=>x.value);if(!nets.length){log("Select at least one network.");return}
+ $("#log").textContent="";
+ const steps={Facebook:{text:"POST /{page-id}/feed",video:"POST /{page-id}/video_reels (start, upload, finish)",p2v:"POST /{page-id}/video_reels (start, upload, finish)"},Instagram:{text:"No text-only post: attach image/video, POST /{ig-id}/media then /media_publish",video:"POST /{ig-id}/media (REELS, video_url), poll, /media_publish",p2v:"POST /{ig-id}/media (REELS, video_url), poll, /media_publish"},X:{text:"POST /2/tweets",video:"Chunked media upload, then POST /2/tweets",p2v:"Chunked media upload, then POST /2/tweets"}};
+ if(mode==="text"&&txt.value.length>280&&nets.includes("X"))log("X: text is "+txt.value.length+" chars, over the 280 limit. Would require trim or Premium.");
+ nets.forEach((n,i)=>setTimeout(()=>log("["+n+"] "+steps[n][mode]+"  -> simulated OK (no network call made)"),300*(i+1)))};
+
+/* costs */
+const keys=["basic","medium","advanced"];let cur="basic";
+const T=$("#tiers");keys.forEach(k=>{const b=document.createElement("button");b.className="tab"+(k===cur?" on":"");b.textContent=DATA[k].name+" - "+DATA[k].tag;b.onclick=()=>{cur=k;$$("#tiers .tab").forEach(x=>x.classList.toggle("on",x===b));renderCost()};T.appendChild(b)});
+const COL=["#e1306c","#7c4dff","#22d3ee","#f59e0b"];
+function renderCost(){const r=DATA[cur];let h="<tr><th>Cost line</th><th>USD / month</th></tr>";
+ r.rows.forEach(([a,b])=>h+=`<tr><td>${a}</td><td>${fmt(b)}</td></tr>`);h+=`<tr class="tot"><td>TOTAL</td><td>${fmt(r.total)}</td></tr>`;$("#ct").innerHTML=h;
+ $("#tot").textContent=fmt(r.total);$("#sub").textContent=`${fmt(r.total*12)} per year | $${r.perMAU.toFixed(2)} per MAU | ${r.mau.toLocaleString()} MAU | ${r.videos.toLocaleString()} videos/mo`;
+ const g=[["Media (variable)",r.variable],["Fixed infra",r.fixed],["Platform APIs",r.api],["People",r.human]];
+ $("#bars").innerHTML=g.map(([n,v],i)=>`<div><span>${n}: ${fmt(v)} (${Math.round(v/r.total*100)}%)</span><div class="bar" style="width:${Math.max(2,v/r.total*100)}%;background:${COL[i]}"></div></div>`).join("");
+ const s=$("#p2v");s.value=r.p2v;upd()}
+function upd(){const r=DATA[cur],n=+$("#p2v").value;$("#pv").textContent=n.toLocaleString();$("#pc").textContent=fmt(n*r.p2vUnit);$("#pu").textContent="$"+r.p2vUnit.toFixed(2)}
+$("#p2v").oninput=upd;renderCost();
+</script>
+</body>
+</html>
