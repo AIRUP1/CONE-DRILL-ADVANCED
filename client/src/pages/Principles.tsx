@@ -39,6 +39,7 @@ export default function Principles() {
           <p><b>NSCA:</b> {SOURCE_NOTES.NSCA}</p>
           <p><b>NSCA 3rd ed. slides:</b> {SOURCE_NOTES.NSCA3}</p>
           <p><b>ExRx.net:</b> {SOURCE_NOTES.EXRX}</p>
+          <p><b>Research papers:</b> {SOURCE_NOTES.RESEARCH}</p>
           <p><b>Elite coaches:</b> {SOURCE_NOTES.COACH}</p>
           <p><b>Workout Beast Guide:</b> {SOURCE_NOTES.BMG}</p>
         </div>

@@ -39,8 +39,15 @@ describe("principlesLibrary", () => {
   it("elite-coach principles name an author and URL and are labelled secondary", () => {
     const c = PRINCIPLES.filter((p) => p.source.doc === "COACH");
     expect(c.length).toBeGreaterThanOrEqual(2);
-    for (const p of c) expect(p.source.ref).toMatch(/\.com/);
+    for (const p of c) expect(p.source.ref).toMatch(/\.com|PMC\d+/);
     expect(SOURCE_NOTES.COACH).toContain("secondary");
+  });
+  it("myth/fact principles cite a source and the research note admits thin Russian coverage", () => {
+    const m = PRINCIPLES.filter((p) => p.id.startsWith("myth-") || p.id.startsWith("fact-"));
+    expect(m.length).toBeGreaterThanOrEqual(8);
+    for (const p of m) expect(p.source.ref.length).toBeGreaterThan(10);
+    expect(SOURCE_NOTES.RESEARCH).toContain("thin");
+    expect(PRINCIPLES.find((p) => p.id === "myth-sprint-everything-max")!.idea).toContain("2 min");
   });
   it("NSCA 3rd-ed principles carry sourced numbers", () => {
     const g = (id: string) => PRINCIPLES.find((x) => x.id === id)!;

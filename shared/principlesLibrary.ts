@@ -31,6 +31,13 @@
  *           practice, not peer-reviewed. Paraphrased. Poliquin was a strength coach, not
  *           a sprint coach, per one of the sources.
  *
+ *   RESEARCH = peer-reviewed open-access sources read 2026-12-26: Haugen, Seiler, Sandbakk &
+ *           Tønnessen 2019 review (Sports Med Open, PMC6872694; its text covers Italian
+ *           coach Carlo Vittori and Charlie Francis), Nagahara et al. 2019 (Frontiers in
+ *           Sports and Active Living, Japanese group; cites Ae 1992, Ito 2008), and the
+ *           title of Weyand et al. 2000 (J Appl Physiol). Paraphrased. Russian/Soviet
+ *           material here is thin: only the Verkhoshansky site and a SimpliFaster note.
+ *
  * HONESTY RULES
  *  - `basis` says how strong the link is:
  *      "source"       the idea is stated in the supplied material
@@ -43,7 +50,7 @@
 import { COMBINE_DRILLS } from "./referenceLibrary";
 
 export type PrincipleSource = {
-  doc: "NSCA" | "NSCA3" | "BMG" | "EXRX" | "COACH";
+  doc: "NSCA" | "NSCA3" | "BMG" | "EXRX" | "COACH" | "RESEARCH";
   /** chapter / table / sheet reference (kept at section level; verify against your copy) */
   ref: string;
 };
@@ -601,6 +608,107 @@ export const PRINCIPLES: Principle[] = [
     apply: "For combine/team-sport athletes, spend more of the speed budget on starts and acceleration and the strength that supports them; treat top-speed gains as slower. Compare against the NSCA/ExRx speed-profile principles rather than relying on this one alone.",
   },
 
+  // ── Myths vs facts of speed: pioneers, Russian and Japanese research (read 2026-12-26; paraphrased) ──
+  {
+    id: "myth-copy-elite-mechanics",
+    title: "Myth: copy a world-class sprinter's step and technique. Fact: you can only use mechanics your body is prepared for",
+    idea:
+      "Sprint mechanical variables (step length, step rate, contact time, segment positions) are entangled and no single one explains speed. Athletes cannot adopt mechanics they are not predisposed to or trained for: a less able athlete who copies a world-class step length tends to push more vertically and run slower.",
+    source: { doc: "RESEARCH", ref: "Haugen et al. 2019, Sports Med Open, PMC6872694 (technique section)" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "sprint_race"],
+    lookFor: "Overstriding: the foot landing well ahead of the body with a long braking contact, and a bouncing, vertical push.",
+    apply: "Cue the athlete's own strongest pattern (posture, front-side mechanics, short contacts) and build the strength behind it; do not force an elite stride length. Compare with the NSCA Table 17.1 errors.",
+  },
+  {
+    id: "myth-bigger-is-faster",
+    title: "Myth: lift more and you run faster right away. Fact: strength helps, but not instantly, and bigger is not better",
+    idea:
+      "Strength and power are linked, but sprint gains do not always follow right after a strength block, and heavy lifting can hurt sprinting in the short term. Elite sprinters are not heavy: the review reports body mass of about 77 ± 7 kg (men) and 58 ± 5 kg (women).",
+    source: { doc: "RESEARCH", ref: "Haugen et al. 2019, PMC6872694 (strength and power training)" },
+    basis: "source",
+    movements: ["forty", "broad", "vertical", "sprint_accel", "sprint_max_velocity"],
+    lookFor: "Output relative to body mass (split time, jump height or distance) rather than absolute lifts.",
+    apply: "Convert strength into speed with sprinting and jumping in the same block, and plan time for the gains to show. Watch the timing of heavy sessions before testing. A single 40 or jump is a noisy measure of that.",
+  },
+  {
+    id: "fact-ground-force-short-contact",
+    title: "Fact: top speed comes from big forces in very short contacts, not from faster limb swing",
+    idea:
+      "Weyand and colleagues (2000) found that faster top running speeds were reached with greater ground forces, not more rapid leg movements. At top speed the contact lasts roughly 0.08–0.1 s, and world-class sprinters show higher leg stiffness than lower-level sprinters; the review says plyometrics for sprinters should therefore stress short contacts.",
+    source: { doc: "RESEARCH", ref: "Weyand et al. 2000, J Appl Physiol 89(5):1991–1999 (title as cited); Haugen et al. 2019, PMC6872694 (plyometric training)" },
+    basis: "source",
+    movements: ["sprint_max_velocity", "forty", "sprint_race", "broad", "vertical"],
+    lookFor: "Contact time and how much the athlete sinks on landing: a quick, stiff contact vs a long, collapsing one.",
+    apply: "Use short-contact jumps and hops, and keep the surface and volume sensible because stiff, fast contacts load the Achilles tendon and raise injury risk.",
+  },
+  {
+    id: "fact-japan-hip-extension",
+    title: "Fact (Japanese research): faster max-speed running goes with more hip extension and less knee extension in stance",
+    idea:
+      "Nagahara and colleagues compared max-speed sprinting at different speeds with leg length held the same. Faster running was associated with larger hip extension displacement, higher peak hip extension velocity, smaller knee extension velocity and a faster backward leg swing. They note that longer legs go with a lower step frequency, and cite earlier Japanese work (Ae 1992, Ito 2008) for the same pattern.",
+    source: { doc: "RESEARCH", ref: "Nagahara et al. 2019, Front Sports Act Living 10.3389/fspor.2019.00037" },
+    basis: "source",
+    movements: ["sprint_max_velocity", "sprint_race", "forty"],
+    lookFor: "Does the leg sweep back from the hip with the knee staying fairly extended-stable, or does the knee snap into extension to push off the ground?",
+    apply: "Coach pulling the leg back under the hip. This is an association in a kinematic study, not proof that the cue causes speed, so check it against the athlete's film and times.",
+  },
+  {
+    id: "myth-sprint-everything-max",
+    title: "Myth: every sprint rep must be all-out. Fact: Vittori's school used sub-maximal speed-endurance runs",
+    idea:
+      "Most research advises maximal-velocity reps, yet pioneering coach Carlo Vittori (Italian school, coach of 200 m record-holder Pietro Mennea) used 60–80 m repeats at about 90 % rising to 95 % of max speed in the preparation phase, with about 2 min between reps and about 8 min between series, and built volume up to 1,500–2,000 m. This is practitioner experience, not a controlled result.",
+    source: { doc: "COACH", ref: "Reported in Haugen et al. 2019, PMC6872694 (speed endurance section); Vittori, 1970s Italian school" },
+    basis: "source",
+    movements: ["sprint_race", "sprint_max_velocity", "forty"],
+    lookFor: "n/a (programming context).",
+    apply: "Use submaximal runs for speed endurance and technique, and keep true max-velocity work for fresh sessions with long rest (see the NSCA/ExRx rest conflicts).",
+  },
+  {
+    id: "fact-drills-must-look-like-sprinting",
+    title: "Fact: drills only transfer if they resemble the sprint, and they must target the athlete's limiter",
+    idea:
+      "Motor-learning research says practice mechanics must closely match competition mechanics for technique to be reinforced. Sprint drills (high knees, skips, straight-leg bounds, hurdle drills) should target key technical elements and be chosen for each athlete's limiting factor.",
+    source: { doc: "RESEARCH", ref: "Haugen et al. 2019, PMC6872694 (sprint drills)" },
+    basis: "source",
+    movements: ["sprint_start", "sprint_accel", "sprint_max_velocity", "forty"],
+    lookFor: "Which error from film (posture, foot strike position, arm action) the drill is meant to fix.",
+    apply: "Pick drills from the identified error rather than a fixed warm-up list, and check they hold when run at speed.",
+  },
+  {
+    id: "myth-plyometrics-giant-depth-jumps",
+    title: "Myth: Russian plyometrics means huge depth jumps and endless bounding. Fact: the shock method is rule-based and progressed",
+    idea:
+      "Verkhoshansky, the Russian originator of the shock method (depth jumps and reactive stretch-shortening work), is described by his estate as widely misinterpreted. His beginner guide uses a progressive conjugate-sequence ladder of jump exercises. SimpliFaster likewise calls the image of 3 m depth jumps and hundreds of metres of hopping folklore.",
+    source: { doc: "COACH", ref: "verkhoshansky.com (Shock Method book/Jump Training Guide pages); simplifaster.com/articles/developmental-vs-progressive-plyometrics" },
+    basis: "source",
+    movements: ["vertical", "broad", "sprint_accel", "forty"],
+    lookFor: "n/a (programming context).",
+    apply: "Progress jump training from low-intensity landings and jumps to reactive work, with volume kept low; see the NSCA3 plyometric design principle. I did not read the shock-method book itself.",
+  },
+  {
+    id: "myth-sprinters-born-or-made",
+    title: "Myth: sprinters are all born. Fact: sprint ability is largely genetic, but power, technique and speed-endurance are trainable",
+    idea:
+      "Coach Charlie Francis is quoted saying sprinters are born, not made, and the review agrees performance depends heavily on genetic traits. It also notes that the key determinants (power, technique, sprint-specific endurance) are trainable, and that a typical year-to-year change in one athlete is smaller than the usual variation, the smallest worthwhile change, and outside noise such as wind.",
+    source: { doc: "RESEARCH", ref: "Haugen et al. 2019, PMC6872694 (abstract and genetics section)" },
+    basis: "source",
+    movements: ["forty", "sprint_accel", "sprint_max_velocity", "sprint_race", "broad", "vertical"],
+    lookFor: "Change between two tests relative to the measurement error of the test (hand-timed vs electronic, camera frame rate).",
+    apply: "Do not declare an athlete improved or declined from one timed run: repeat, use the same method, and read small changes with caution. The app should report timing precision with each result.",
+  },
+  {
+    id: "myth-fv-profile-prescription",
+    title: "Myth: a force–velocity profile tells you exactly what to train. Fact: promising but unproven",
+    idea:
+      "The review reports the idea that athletes with a velocity deficit should do more max-velocity sprinting and those with a horizontal-force deficit more horizontal strength work, but says it is unclear whether this approach works, and notes muscle fascicle shortening velocity does not necessarily rise with running speed.",
+    source: { doc: "RESEARCH", ref: "Haugen et al. 2019, PMC6872694 (force–velocity profiling)" },
+    basis: "source",
+    movements: ["forty", "sprint_accel", "sprint_max_velocity"],
+    lookFor: "n/a (programming context).",
+    apply: "Treat profile-based prescriptions as a hypothesis to test over a block, not a rule.",
+  },
+
   // ── Movement-specific applications (our mapping of the above) ──────────────
   {
     id: "app-start-drive",
@@ -701,6 +809,8 @@ export const SOURCE_NOTES = {
     "NSCA Essentials of Strength Training and Conditioning, 3rd ed. (2008) instructor slide deck. Older edition than the 4th-ed. PDF; slide text plus Table 17.1 (sprint errors, read from its slide image); other figures were not read. Edition-specific numbers may differ from the 4th ed.",
   COACH:
     "Elite-coach material, so far Charles Poliquin (Canadian strength coach, 1961–2018) via two secondary write-ups, read 2026-12-24. Not his own texts; opinion and anecdote, not peer-reviewed. One source notes he was not a sprint coach and worked mostly with other sports.",
+  RESEARCH:
+    "Peer-reviewed open-access papers read 2026-12-26: Haugen et al. 2019 (Sports Med Open review, including Italian coach Vittori and Charlie Francis), Nagahara et al. 2019 (Japanese kinematics study), and the title of Weyand et al. 2000. Russian/Soviet coverage is thin: only the Verkhoshansky site and a SimpliFaster note were read, not the original Russian texts (Verkhoshansky, Bondarchuk, Zatsiorsky, Tabachnik). Findings are associations, not guarantees.",
   BMG:
     "Workout Beast Guide workbook (user-supplied coaching templates). Not peer-reviewed; numbers are starting templates, not individual prescriptions.",
 } as const;
