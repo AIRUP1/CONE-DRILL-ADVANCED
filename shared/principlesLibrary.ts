@@ -25,6 +25,12 @@
  *           educational site that cites secondary sources (Bompa, Craig, Merlau,
  *           Dintiman); `ref` gives the page URL. Paraphrased, never copied.
  *
+ *   COACH = elite-coach material read 2026-12-24 (so far Charles Poliquin, 1961–2018).
+ *           Always SECONDARY write-ups by people who studied or worked with him, not his
+ *           own texts; `ref` names the author and URL. Opinion/anecdote from coaching
+ *           practice, not peer-reviewed. Paraphrased. Poliquin was a strength coach, not
+ *           a sprint coach, per one of the sources.
+ *
  * HONESTY RULES
  *  - `basis` says how strong the link is:
  *      "source"       the idea is stated in the supplied material
@@ -37,7 +43,7 @@
 import { COMBINE_DRILLS } from "./referenceLibrary";
 
 export type PrincipleSource = {
-  doc: "NSCA" | "NSCA3" | "BMG" | "EXRX";
+  doc: "NSCA" | "NSCA3" | "BMG" | "EXRX" | "COACH";
   /** chapter / table / sheet reference (kept at section level; verify against your copy) */
   ref: string;
 };
@@ -571,6 +577,30 @@ export const PRINCIPLES: Principle[] = [
     apply: "Use for the repeat-sprint/conditioning days (short sprints, 25–30 s rest), separate from the long-rest speed-quality days.",
   },
 
+  // ── Elite coaches: Charles Poliquin via secondary write-ups (read 2026-12-24; paraphrased) ──
+  {
+    id: "coach-poliquin-structural-balance",
+    title: "Test strength ratios before choosing exercises (Poliquin: structural balance)",
+    idea:
+      "Poliquin tested how an athlete's lifts compare with each other before prescribing anything: back of body vs front, one leg vs two, hip-dominant vs knee-dominant, pulling vs pressing. The gaps, not the headline numbers, decided the programme. A sprinter who squats well but is weak single-leg or in the hamstrings has a weak link that shows when forces are highest.",
+    source: { doc: "COACH", ref: "Liam Coultman, 'What I learnt from Charles Poliquin', thespeedproject.com (2026-04-11); David Lawrence, 'The Speed Code Part 1', mecastrong.com (Poliquin's 'Specific Performance Ratios')" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "sprint_max_velocity", "sprint_race", "shuttle", "three_cone", "broad"],
+    lookFor: "Film cannot measure this. Look for asymmetry between legs (push-off, landing, cut off the left vs right foot) and late-stride tightness or hamstring problems as prompts to test.",
+    apply: "Test a few ratios (e.g. back squat vs split squat, RDL or Nordic vs squat, row vs bench), find the biggest gap, and let it set the next block's exercise selection. Retest after the block. Coultman's example puts the hamstring's high-risk moment at terminal swing, where it works eccentrically; that is his reading, not Poliquin's quote.",
+  },
+  {
+    id: "coach-poliquin-30yd-trainable",
+    title: "Speed is most trainable up to about 30 yards (Poliquin, as recalled by a student)",
+    idea:
+      "David Lawrence recalls Poliquin saying athletes can improve speed a lot over about the first 30 yards, with genetics (limb length, fibre type, tendon make-up) mattering more beyond that. For team-sport athletes he stressed acceleration over top speed. This is one coach's recollection of a conversation, not a measured result.",
+    source: { doc: "COACH", ref: "David Lawrence, 'The Speed Code Part 1 of 5', mecastrong.com (recollection of a 2012 conversation with Poliquin)" },
+    basis: "source",
+    movements: ["forty", "sprint_start", "sprint_accel", "shuttle", "three_cone"],
+    lookFor: "Where in the 40 the time is lost: the first 10–20 yd (start and drive) is the part the claim says can change most.",
+    apply: "For combine/team-sport athletes, spend more of the speed budget on starts and acceleration and the strength that supports them; treat top-speed gains as slower. Compare against the NSCA/ExRx speed-profile principles rather than relying on this one alone.",
+  },
+
   // ── Movement-specific applications (our mapping of the above) ──────────────
   {
     id: "app-start-drive",
@@ -669,6 +699,8 @@ export const SOURCE_NOTES = {
     "ExRx.net (educational site; cites secondary sources such as Bompa & Carrera, Craig, Merlau, Dintiman & Ward). Pages read 2026-12-06; site content can change.",
   NSCA3:
     "NSCA Essentials of Strength Training and Conditioning, 3rd ed. (2008) instructor slide deck. Older edition than the 4th-ed. PDF; slide text plus Table 17.1 (sprint errors, read from its slide image); other figures were not read. Edition-specific numbers may differ from the 4th ed.",
+  COACH:
+    "Elite-coach material, so far Charles Poliquin (Canadian strength coach, 1961–2018) via two secondary write-ups, read 2026-12-24. Not his own texts; opinion and anecdote, not peer-reviewed. One source notes he was not a sprint coach and worked mostly with other sports.",
   BMG:
     "Workout Beast Guide workbook (user-supplied coaching templates). Not peer-reviewed; numbers are starting templates, not individual prescriptions.",
 } as const;

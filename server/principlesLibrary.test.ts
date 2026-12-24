@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { COMBINE_DRILLS, SPRINT_MOVEMENTS } from "../shared/referenceLibrary";
-import { PRINCIPLES, getPrinciplesFor, movementKeyFor, formatPrinciplesForPrompt } from "../shared/principlesLibrary";
+import { PRINCIPLES, getPrinciplesFor, movementKeyFor, formatPrinciplesForPrompt, SOURCE_NOTES } from "../shared/principlesLibrary";
 
 describe("principlesLibrary", () => {
   it("has unique ids and non-empty required fields", () => {
@@ -35,6 +35,12 @@ describe("principlesLibrary", () => {
     for (const p of ex) expect(p.source.ref).toContain("exrx.net");
     const prof = ex.find((p) => p.id === "exrx-speed-profile")!;
     for (const n of ["45 %", "84 %", "93 %", "97 %"]) expect(prof.idea).toContain(n);
+  });
+  it("elite-coach principles name an author and URL and are labelled secondary", () => {
+    const c = PRINCIPLES.filter((p) => p.source.doc === "COACH");
+    expect(c.length).toBeGreaterThanOrEqual(2);
+    for (const p of c) expect(p.source.ref).toMatch(/\.com/);
+    expect(SOURCE_NOTES.COACH).toContain("secondary");
   });
   it("NSCA 3rd-ed principles carry sourced numbers", () => {
     const g = (id: string) => PRINCIPLES.find((x) => x.id === id)!;
